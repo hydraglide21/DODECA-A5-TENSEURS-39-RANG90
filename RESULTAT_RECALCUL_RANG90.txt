@@ -1,0 +1,18 @@
+PROJET : DODECA-A5-TENSEURS-39-RANG90
+DATE : 10 decembre 2026
+
+RECALCUL INDEPENDANT DU RANG
+
+Groupe utilise : A5, 60 rotations distinctes.
+Tenseurs originaux : 39.
+Calcul exact dans Q(sqrt(5)).
+Matrice de travail : 132 lignes x 2340 colonnes.
+
+RESULTAT OBSERVE DANS TERMUX :
+Rang exact : 90
+Dimensions ajoutees aux 39 : 51
+Dimensions ajoutees aux 89 : 1
+RANG 90 CONFIRME : True
+
+Ce rapport consigne la sortie obtenue par l'auteur.
+Le script de recalcul est fourni pour reproduction.

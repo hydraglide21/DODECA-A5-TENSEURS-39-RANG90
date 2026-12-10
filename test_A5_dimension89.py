@@ -5,7 +5,7 @@ x, y, z = sp.symbols("x y z")
 s = sp.sqrt(5)
 I = sp.eye(3)
 
-# Premier generateur : rotation de 72 degres
+# Premier générateur : rotation de 72 degrés
 R = sp.Matrix([
     [(1+s)/4, (1-s)/4, sp.Rational(1,2)],
     [(1-s)/4, sp.Rational(1,2), (1+s)/4],
@@ -17,10 +17,10 @@ phi = (1+s)/2
 n = sp.Matrix([-phi, 1, 0])
 p = sp.Matrix([1, phi, 0])
 
-# Axe unitaire du deuxieme generateur
+# Axe unitaire du deuxième générateur
 u = n/s + p*(s-1)/(2*s)
 
-# Deuxieme generateur : rotation de 180 degres
+# Deuxième générateur : rotation de 180 degrés
 H = (2*u*u.T - I).applyfunc(sp.simplify)
 
 print("===== RELATIONS DES GENERATEURS =====")
@@ -32,7 +32,7 @@ print("R puissance 5 :", R**5 == I)
 print("H puissance 2 :", H**2 == I)
 print("(R*H) puissance 3 :", (R*H)**3 == I)
 
-# Verification du groupe engendre
+# Vérification du groupe engendré
 def matrix_key(M):
     return tuple(sp.srepr(sp.simplify(v)) for v in M)
 
@@ -61,7 +61,7 @@ T = [
     for mat in data["tensors"]
 ]
 
-# Monomes homogenes de degres 0, 2 et 4
+# Monômes homogènes de degrés 0, 2 et 4
 monoms = []
 for d in (0, 2, 4):
     for a in range(d, -1, -1):
@@ -102,11 +102,11 @@ for k in range(5):
 
 A = sp.Matrix.hstack(*[vectorise(t) for t in orbit])
 
-# Application du deuxieme generateur H
+# Application du deuxième générateur H
 rotated_H = [transform_tensor(t, H) for t in orbit]
 B = sp.Matrix.hstack(*[vectorise(t) for t in rotated_H])
 
-print("\\n===== TEST DE STABILITE A5 =====")
+print("\n===== TEST DE STABILITE A5 =====")
 print("RANG INITIAL :", exact_rank(A))
 print("RANG APRES H :", exact_rank(A.row_join(B)))
 print("DIMENSIONS AJOUTEES :", exact_rank(A.row_join(B))-exact_rank(A))

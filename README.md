@@ -1,41 +1,21 @@
 # DODECA-A5-TENSEURS-39-RANG90
 
-Dossier de travail pour l'etude de la fermeture des 39 tenseurs polynomiaux
-sous le groupe de rotations engendre par R et H.
+Étude de la fermeture sous le groupe icosaédrique A5
+des 39 tenseurs polynomiaux symétriques originaux.
 
+## Résultat du recalcul
 
+- Tenseurs originaux : 39
+- Groupe A5 : 60 rotations distinctes
+- Matrice de travail : 132 x 2340
+- Corps exact : Q(sqrt(5))
+- Rang obtenu : 90
+- Dimensions ajoutées aux 39 : 51
+- Dimensions ajoutées à l'espace de dimension 89 : 1
 
-La structure attendue est celle deja utilisee dans le projet :
-- schema : `DODECA_TENSEURS_39_V1`
-- count : 39
-- tensors : liste des 39 matrices 3 x 3.
+Le résultat est consigné dans RESULTAT_RECALCUL_RANG90.txt.
 
-## Fichiers
+## Reproduction
 
-- `test_A5_dimension89.py` : construit R, H, le groupe, charge les 39 tenseurs,
-  et effectue le test de stabilite de l'espace C5 sous H.
-- `fermeture_complete_A5_39.py` : calcule la fermeture sous les 60 elements
-  du groupe et son rang exact.
-- `RESULTATS_CALCUL.txt` : transcription des resultats communiques par
-  l'auteur du calcul.
-
-## Execution dans Termux
-
-Installer SymPy si necessaire :
-
-    pip install sympy
-
-Placer les trois fichiers Python/JSON dans le meme dossier, puis executer :
-
-    python test_A5_dimension89.py
-    python fermeture_complete_A5_39.py
-
-Le second script reutilise le premier. Les deux scripts doivent donc rester
-dans le meme dossier que `TENSEURS_39_V1.json`.
-
-## Reproductibilite et statut scientifique
-
-Les valeurs ci-dessous sont les sorties rapportees par l'auteur. Cette archive
-ne constitue pas une verification independante de leur execution. Pour
-certifier le resultat, conserver les sorties completes et effectuer une
-verification independante du rang exact et de la stabilite sous les generateurs.
+Exécuter :
+python recalcul_independant_rang90.py
