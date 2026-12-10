@@ -3,12 +3,7 @@
 Dossier de travail pour l'etude de la fermeture des 39 tenseurs polynomiaux
 sous le groupe de rotations engendre par R et H.
 
-## Fichier indispensable encore a ajouter
 
-Le fichier `TENSEURS_39_V1.json` n'est pas inclus dans cette archive :
-son contenu complet n'a pas ete transmis dans cette conversation. Il faut
-copier le fichier canonique original dans ce dossier, sans modifier ses
-coefficients.
 
 La structure attendue est celle deja utilisee dans le projet :
 - schema : `DODECA_TENSEURS_39_V1`
