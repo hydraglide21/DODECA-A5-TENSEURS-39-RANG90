@@ -1,0 +1,26 @@
+RESULTATS RAPPORTES PAR L'AUTEUR
+Projet : DODECA-A5-TENSEURS-39-RANG90
+
+RELATIONS DES GENERATEURS
+R orthogonale : True
+H orthogonale : True
+det(R) : 1
+det(H) : 1
+R puissance 5 : True
+H puissance 2 : True
+(R*H) puissance 3 : True
+ORDRE DU GROUPE ENGENDRE : 60
+
+FERMETURE COMPLETE A5
+Rotations : 60
+Tenseurs originaux : 39
+Nombre de colonnes : 2340
+Nombre de lignes : 132
+
+RESULTAT FINAL
+RANG DE LA FERMETURE A5 : 90
+DIMENSIONS AJOUTEES AUX 39 : 51
+DIMENSIONS AJOUTEES AUX 89 : 1
+
+Note : transcription des resultats fournis dans la conversation. Ils ne sont
+pas presentes ici comme une execution independamment reproduite.
