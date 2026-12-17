@@ -1,65 +1,277 @@
-# DODECA-A5-TENSEURS-39-RANG90
+DODECA-A5-TENSEURS-39-RANG90
 
-Étude de la fermeture sous le groupe icosaédrique A5
-des 39 tenseurs polynomiaux symétriques originaux.
+Fermeture exacte sous le groupe icosaédrique A5 de 39 tenseurs polynomiaux symétriques
 
-## Résultat du recalcul
+Projet : étude algébrique et représentationnelle des tenseurs associés au « dodécaèdre magique ».
 
-- Tenseurs originaux : 39
-- Groupe A5 : 60 rotations distinctes
-- Matrice de travail : 132 x 2340
-- Corps exact : Q(sqrt(5))
-- Rang obtenu : 90
-- Dimensions ajoutées aux 39 : 51
-- Dimensions ajoutées à l'espace de dimension 89 : 1
+Corps de calcul exact : (\mathbb{Q}(\sqrt{5}))
 
-Le résultat est consigné dans RESULTAT_RECALCUL_RANG90.txt.
+État des résultats : certifications exactes des espaces invariants de dimensions 90 et 80, de leur décomposition en représentations irréductibles et du caractère du quotient de dimension 10.
 
-## Reproduction
+---
 
-Exécuter :
-python recalcul_independant_rang90.py
-Archive complète de certification A5 — 11 décembre 2026
+1. Objet du projet
 
-Une archive complète des calculs de fermeture et de stabilité sous le groupe A5 est disponible dans ce dépôt.
+Ce dépôt documente l'étude de 39 tenseurs polynomiaux symétriques (3\times3), soumis à l'action du groupe icosaédrique (A_5).
 
-Fichier : "DODECA-A5-TENSEURS-39-RANG90_CERTIFICATION.zip"
+L'objectif est de déterminer exactement :
 
-Cette archive contient :
+- l'espace vectoriel engendré par les tenseurs et leurs images sous (A_5) ;
+- les dimensions et les propriétés de stabilité des sous-espaces obtenus ;
+- la structure en représentations irréductibles de ces espaces ;
+- les relations entre les sous-espaces de dimensions 90 et 80 ;
+- le rôle de l'automorphisme de Galois de (\mathbb{Q}(\sqrt5)).
 
-- Les 39 tenseurs originaux ("TENSEURS_39_V1.json").
-- Les scripts de construction et de calcul.
-- Le script de certification de stabilité sous A5.
-- Les 60 blocs d'orbite.
-- La base exacte de dimension 90.
-- Les indices des colonnes indépendantes.
-- Le rapport JSON de certification.
-- Le journal complet du calcul.
+Les calculs sont effectués dans le corps exact (\mathbb{Q}(\sqrt5)), et non par approximation flottante.
 
-Résultats numériques enregistrés
+2. Données initiales
 
-Contrôle| Résultat
-Groupe engendré| A5
-Ordre du groupe| 60
-Tenseurs originaux| 39
-Images calculées| 2340
-Matrice de travail| 132 × 2340
-Corps de calcul| Q(√5)
-Rang de l'espace| 90
-Rang de la base| 90
-Rang sous R| 90
-Rang sous H| 90
+Le jeu de données canonique est :
 
-Les tests enregistrés donnent :
+"TENSEURS_39_V1.json"
 
-- Stabilité sous le générateur R : "True"
-- Stabilité sous le générateur H : "True"
-- Stabilité sous A5 : "True"
+Il contient 39 tenseurs symétriques (3\times3).
 
-Le rapport détaillé est conservé dans "JOURNAL/RESULTAT_CERTIFICATION_A5.json".
+La représentation polynomiale utilisée possède une dimension ambiante de 132, correspondant à 6 composantes indépendantes d'une matrice symétrique multipliées par 22 monômes de degrés 0, 2 et 4.
 
-Reproductibilité et portée
+Le groupe (A_5) est représenté par deux générateurs exacts (R) et (H), vérifiant :
 
-Les scripts et données nécessaires à la reproduction du calcul sont inclus dans l'archive.
+[
+R^5=I,\qquad H^2=I,\qquad (RH)^3=I.
+]
 
-Ces résultats documentent le rang exact et les contrôles de stabilité obtenus par l'implémentation utilisée. Une contre-vérification indépendante de l'action sur les tenseurs reste souhaitable avant toute conclusion définitive sur l'originalité mathématique.
+Les 60 éléments distincts du groupe ont été reconstruits et vérifiés.
+
+3. Premier résultat : espace invariant de dimension 90
+
+La fermeture sous (A_5) des 39 tenseurs donne un espace :
+
+[
+W_{90}\subset \mathbb{Q}(\sqrt5)^{132},
+\qquad \dim W_{90}=90.
+]
+
+Les résultats certifiés comprennent :
+
+- 39 tenseurs initiaux ;
+- 60 éléments distincts du groupe ;
+- 2340 images calculées ;
+- une matrice de travail de dimension (132\times2340) ;
+- une base exacte de dimension 90 ;
+- la stabilité exacte sous les générateurs (R) et (H).
+
+Le caractère de cette représentation, dans l'ordre des classes (1A,2A,3A,5A,5B), est :
+
+[
+\chi_{W_{90}}=
+\left(
+90,,
+6,,
+-3,,
+-\frac{5+\sqrt5}{2},,
+-\frac{5-\sqrt5}{2}
+\right).
+]
+
+La certification initiale et ses contre-vérifications sont conservées dans les archives du dépôt.
+
+4. Deuxième résultat : sous-espace invariant de dimension 80
+
+Un sous-espace invariant (W_{80}) a été construit à partir de l'intersection associée à la structure (S_3) de dimension 3.
+
+Les calculs établissent :
+
+[
+W_{80}\subset W_{90},
+\qquad
+\dim W_{80}=80.
+]
+
+La stabilité sous (R) et (H) a été vérifiée exactement.
+
+Le rang 80 est également soutenu par un certificat de rang modulaire : un mineur d'ordre 80 est non nul modulo (p=1,000,000,009).
+
+Le caractère obtenu est :
+
+[
+\chi_{W_{80}}=
+\left(
+80,,
+4,,
+-1,,
+-\frac{5+\sqrt5}{2},,
+-\frac{5-\sqrt5}{2}
+\right).
+]
+
+5. Décomposition irréductible de W80
+
+La décomposition exacte en représentations irréductibles de (A_5) est :
+
+[
+\boxed{
+W_{80}\cong
+\mathbf{1}
+\oplus 2V_3
+\oplus 3V_{3'}
+\oplus 6V_4
+\oplus 8V_5
+}
+]
+
+où les dimensions des représentations irréductibles sont respectivement :
+
+[
+1,\quad3,\quad3,\quad4,\quad5.
+]
+
+La vérification dimensionnelle donne :
+
+[
+1+2(3)+3(3)+6(4)+8(5)=80.
+]
+
+Les projecteurs centraux exacts associés aux cinq types irréductibles ont été construits et vérifiés : idempotence, orthogonalité mutuelle, centralité et somme égale à l'identité.
+
+Les dimensions des composantes isotypiques sont :
+
+Type| Dimension
+(V_1)| 1
+(V_3)| 6
+(V_{3'})| 9
+(V_4)| 24
+(V_5)| 40
+Total| 80
+
+6. Conjugaison de Galois
+
+Le corps de calcul est :
+
+[
+K=\mathbb{Q}(\sqrt5).
+]
+
+Son automorphisme non trivial est :
+
+[
+\sigma:\sqrt5\longmapsto-\sqrt5.
+]
+
+La conjugaison de Galois échange les deux représentations irréductibles de dimension 3 :
+
+[
+V_3\longleftrightarrow V_{3'}.
+]
+
+Cette action a été vérifiée sur les projecteurs et sur la représentation exacte, en conjuguant également les coefficients des matrices de représentation.
+
+Une archive spécifique conserve les données et les vérifications de cette certification.
+
+7. Quotient de dimension 10
+
+L'inclusion (W_{80}\subset W_{90}) permet de considérer le quotient :
+
+[
+Q=W_{90}/W_{80}.
+]
+
+Son caractère est obtenu par différence :
+
+[
+\chi_Q=\chi_{W_{90}}-\chi_{W_{80}}
+=(10,2,-2,0,0).
+]
+
+La décomposition en représentations irréductibles donne :
+
+[
+\boxed{
+W_{90}/W_{80}\cong 2V_5
+}
+]
+
+Le quotient est donc de dimension 10 et correspond à deux copies de la représentation irréductible de dimension 5 de (A_5).
+
+État précis : le caractère et la décomposition irréductible du quotient sont établis exactement. En revanche, la construction explicite de matrices (R_{10}) et (H_{10}), ainsi que la séparation concrète des deux copies de (V_5), restent à réaliser.
+
+Il ne faut donc pas confondre l'identification représentationnelle du quotient avec la construction complète de sa représentation matricielle explicite.
+
+8. Archives de certification disponibles
+
+Les archives suivantes sont présentes dans ce dépôt.
+
+Certifications principales
+
+- "CERTIFICATION_A5_RANG80_2026-12-16.zip"
+- "CERTIFICATION_REPRESENTATION_A5_W80_2026-12-16.zip"
+- "CERTIFICATION_QUOTIENT_A5_DIM10_2026-12-16.zip"
+- "CERTIFICATION_RANG33_A5_2026-12-16.zip"
+- "CERTIFICATION_STABILITE_A5_EXACTE_2026-12-13.zip"
+
+Certification de Galois W80
+
+Les cinq fragments déposés sont :
+
+- "CERTIFICATION_GALOIS_W80_PARTIE_01.zip"
+- "CERTIFICATION_GALOIS_W80_PARTIE_02.zip"
+- "CERTIFICATION_GALOIS_W80_PARTIE_03.zip"
+- "CERTIFICATION_GALOIS_W80_PARTIE_04.zip"
+- "CERTIFICATION_GALOIS_W80_PARTIE_05_METADATA.zip"
+
+Ils doivent être conservés ensemble pour la reconstruction et la vérification de l'archive correspondante.
+
+Archives historiques et contre-vérifications
+
+Le dépôt conserve également les archives relatives :
+
+- à la fermeture initiale de rang 90 ;
+- aux classes d'ordre 5 de (A_5) ;
+- à l'intersection et à l'inclusion de dimension 80 ;
+- à la contre-vérification indépendante V4 ;
+- aux représentations cubiques.
+
+Ces archives historiques sont conservées pour assurer la traçabilité du travail.
+
+9. Reproductibilité et vérification
+
+Les fichiers sources principaux comprennent notamment :
+
+- "TENSEURS_39_V1.json"
+- "fermeture_complete_A5_39.py"
+- "recalcul_independant_rang90.py"
+- "audit_rang33_final.py"
+- "reprise_conversion_base33_exacte.py"
+- "test_A5_dimension89.py"
+
+Les archives de certification contiennent les bases, matrices, rapports, journaux et données nécessaires aux contrôles correspondants.
+
+Les empreintes SHA-256 doivent être vérifiées à partir des manifestes fournis avec les archives lorsqu'ils sont présents.
+
+Les résultats exacts doivent être distingués des contrôles numériques ou modulaires utilisés comme certificats complémentaires.
+
+10. Travaux restant ouverts
+
+Les prochaines étapes de recherche sont :
+
+1. Construire explicitement les matrices induites (R_{10}) et (H_{10}) sur le quotient.
+2. Séparer concrètement les deux copies de (V_5), par exemple au moyen de l'étude du commutant.
+3. Étudier un éventuel lien explicite avec la représentation des matrices symétriques traceless (3\times3) sous l'action icosaédrique.
+4. Relier plus directement les résultats A5 à la structure initiale du cube magique (3\times3\times3).
+5. Étudier la portée mathématique et l'originalité des constructions par comparaison avec la littérature scientifique.
+
+Aucune revendication de priorité ou de nouveauté historique n'est formulée dans ce dépôt sans étude bibliographique spécifique.
+
+11. Conclusion
+
+Le travail a permis de passer de 39 tenseurs initiaux à un espace invariant exact de dimension 90, puis d'identifier un sous-espace invariant de dimension 80 et sa décomposition irréductible.
+
+Le quotient de dimension 10 est identifié par son caractère comme deux copies de la représentation irréductible (V_5).
+
+Ces résultats constituent une structure algébrique et représentationnelle précise pour poursuivre l'étude du lien entre les tenseurs, le groupe icosaédrique (A_5), le dodécaèdre et le cube magique.
+
+---
+
+Dépôt de recherche :
+https://github.com/hydraglide21/DODECA-A5-TENSEURS-39-RANG90
+
+Dernière synthèse scientifique : 17 décembre 2026.
