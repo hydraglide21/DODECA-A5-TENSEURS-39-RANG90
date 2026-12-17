@@ -195,6 +195,75 @@ Le quotient est donc de dimension 10 et correspond à deux copies de la représe
 État précis : le caractère et la décomposition irréductible du quotient sont établis exactement. En revanche, la construction explicite de matrices (R_{10}) et (H_{10}), ainsi que la séparation concrète des deux copies de (V_5), restent à réaliser.
 
 Il ne faut donc pas confondre l'identification représentationnelle du quotient avec la construction complète de sa représentation matricielle explicite.
+7 bis. Construction explicite du quotient : étape de réduction modulaire
+
+Une étape supplémentaire a été engagée pour passer de l'identification abstraite du quotient à sa construction matricielle explicite.
+
+Coordonnées de l'inclusion
+
+Le calcul utilise une matrice exacte :
+
+[
+X\in M_{90\times80}(\mathbb Q(\sqrt5)),
+]
+
+représentant les coordonnées d'une base de (W_{80}) dans la base de (W_{90}).
+
+Le checkpoint chargé possède bien la dimension :
+
+[
+X=(90,80).
+]
+
+Sélection modulaire des coordonnées
+
+Une recherche modulaire des pivots a été effectuée modulo :
+
+[
+p=1,000,000,009.
+]
+
+Elle a identifié 80 indices pivots :
+
+[
+\begin{aligned}
+I={&0,1,\ldots,70,73,74,75,76,77,78,79,80,83}.
+\end{aligned}
+]
+
+Le complément de ces indices dans les 90 coordonnées est :
+
+[
+J={71,72,81,82,84,85,86,87,88,89}.
+]
+
+Ainsi, dix coordonnées complémentaires sont identifiées pour servir de représentants candidats du quotient.
+
+État de la résolution exacte
+
+Le programme a ensuite engagé la résolution exacte des coordonnées de l'action du générateur (R), en vue de construire la matrice induite sur le quotient.
+
+Le journal s'arrête à :
+
+"Résolution exacte : R : coordonnées W80"
+
+La résolution exacte de (R), puis celle de (H), ainsi que la vérification des matrices induites de dimension 10, ne sont pas certifiées comme terminées à cette étape.
+
+Les pivots modulaires constituent donc une étape préparatoire vérifiée, et non une certification finale de la représentation matricielle du quotient.
+
+Fichiers et checkpoints associés
+
+- "COORDONNEES_W80_DANS_W90.pkl"
+- "PIVOTS_X_MODULAIRES.pkl"
+- "COMPLEMENT_X_MODULAIRE.pkl"
+- "construire_quotient_A5_rapide.py"
+- "construire_quotient_explicite_A5.py"
+- "calcul_rapide.log"
+- "calcul.log"
+
+Ces éléments sont conservés dans la sauvegarde maîtresse du 17 décembre 2026, dans le dossier "QUOTIENT_10_EN_COURS".
+
+Prochaine étape : construire les opérateurs induits exacts sur le quotient à partir d'une méthode de réduction qui évite les résolutions exactes coûteuses déjà rencontrées.
 
 8. Archives de certification disponibles
 
