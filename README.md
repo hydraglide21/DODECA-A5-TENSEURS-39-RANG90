@@ -420,3 +420,134 @@ Dépôt de recherche :
 https://github.com/hydraglide21/DODECA-A5-TENSEURS-39-RANG90
 
 Dernière synthèse scientifique : 17 décembre 2026.
+Découverte algébrique : réalisation explicite de (M_2(\mathbb Q(\sqrt5)))
+
+Date : 22 décembre 2026
+
+1. Cadre mathématique
+
+À partir des 39 tenseurs originaux, une construction exacte sur le corps
+
+[
+K=\mathbb Q(\sqrt5)
+]
+
+a permis d'obtenir un quotient de dimension 19, muni simultanément d'actions de (A_5) et de (SO(3)).
+
+La représentation de (SO(3)) se décompose en :
+
+[
+19=2\dim(V_2)+\dim(V_4)=10+9.
+]
+
+On considère la composante isotypique de dimension 10, notée (S_2).
+
+2. Commutant commun
+
+Le commutant des cinq opérateurs (J_x,J_y,J_z,R,H), restreints à (S_2), a été calculé exactement sur (K).
+
+[
+\mathcal C=
+{X\in M_{10}(K):[X,J_x]=[X,J_y]=[X,J_z]=[X,R]=[X,H]=0}.
+]
+
+Résultat certifié :
+
+[
+\boxed{\dim_K(\mathcal C)=4}.
+]
+
+Les quatre matrices d'une base ont été vérifiées individuellement. Les 16 produits de base ont été reconstruits dans cette base, établissant la fermeture multiplicative.
+
+3. Décomposition en deux blocs de dimension 5
+
+Deux projecteurs exacts (P,Q) satisfont :
+
+[
+P^2=P,\qquad Q^2=Q,
+]
+
+[
+PQ=QP=0,\qquad P+Q=I_{10},
+]
+
+avec :
+
+[
+\operatorname{rang}(P)=\operatorname{rang}(Q)=5.
+]
+
+Ils donnent la décomposition :
+
+[
+S_2=\operatorname{Im}(P)\oplus\operatorname{Im}(Q).
+]
+
+4. Construction explicite des unités matricielles
+
+Deux opérateurs exacts (U,V) ont été construits et normalisés de manière à vérifier :
+
+[
+PUQ=U,\qquad QVP=V,
+]
+
+[
+UV=P,\qquad VU=Q.
+]
+
+En posant :
+
+[
+E_{11}=P,\quad E_{12}=U,\quad
+E_{21}=V,\quad E_{22}=Q,
+]
+
+on obtient les 16 relations :
+
+[
+\boxed{E_{ij}E_{kl}=\delta_{jk}E_{il}}.
+]
+
+Les quatre matrices sont linéairement indépendantes sur (K). Elles constituent donc une base de l'algèbre du commutant.
+
+Il en résulte l'isomorphisme explicite :
+
+[
+\boxed{\mathcal C\simeq M_2(\mathbb Q(\sqrt5))}.
+]
+
+Cette identification est établie par construction des unités matricielles, et non par la seule comparaison des dimensions.
+
+5. Équivariance simultanée
+
+Les quatre unités matricielles commutent exactement avec les cinq opérateurs :
+
+[
+J_x,\ J_y,\ J_z,\ R,\ H.
+]
+
+La certification a contrôlé les 20 relations de commutation, sans défaut.
+
+6. Archive de certification
+
+Archive :
+
+"CERTIFICATION_FINALE_M2_Q_SQRT5.zip"
+
+Contenu : 17 fichiers comprenant les matrices exactes, le vérificateur indépendant et les rapports de certification.
+
+SHA256 :
+
+"a6bf34b855d3d6f60c51c4826146cddcb7db292e5b18db9e21ec8b8a2a3b6dd9"
+
+Le test d'intégrité ZIP a réussi.
+
+7. Portée et questions ouvertes
+
+Ce résultat établit une structure matricielle non commutative de dimension 4 dans le commutant commun des actions de (A_5) et de (SO(3)), sur la composante de dimension 10 du quotient de dimension 19.
+
+Il fournit une structure algébrique exacte susceptible d'être étudiée dans le cadre de la physique mathématique et des représentations.
+
+La nouveauté bibliographique de cette réalisation particulière reste à examiner. Il reste également à étudier les conséquences de cette structure pour les opérateurs, les représentations et les constructions issues des 39 tenseurs originaux.
+
+Important : les 39 tenseurs canoniques n'ont pas été modifiés dans cette construction.
