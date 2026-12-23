@@ -551,3 +551,92 @@ Il fournit une structure algébrique exacte susceptible d'être étudiée dans l
 La nouveauté bibliographique de cette réalisation particulière reste à examiner. Il reste également à étudier les conséquences de cette structure pour les opérateurs, les représentations et les constructions issues des 39 tenseurs originaux.
 
 Important : les 39 tenseurs canoniques n'ont pas été modifiés dans cette construction.
+Résultat algébrique exact — Structure (M_2(\mathbb{Q}(\sqrt5)))
+
+Date : 22–23 décembre 2026
+
+1. Cadre
+
+À partir des 39 tenseurs originaux, conservés sans modification, une construction exacte sur le corps (K=\mathbb{Q}(\sqrt5)) a conduit à un quotient de dimension 19, muni de cinq opérateurs :
+[
+J_x,\ J_y,\ J_z,\ R,\ H.
+]
+
+Les trois premiers représentent l'action infinitésimale de (SO(3)), tandis que (R,H) sont les générateurs de l'action de (A_5).
+
+Un sous-espace invariant (S_2) de dimension 10 a été identifié et certifié.
+
+2. Décomposition en deux blocs de dimension 5
+
+Sur (S_2), deux projecteurs complémentaires (P,Q) ont été construits :
+[
+P^2=P,\quad Q^2=Q,\quad PQ=QP=0,
+]
+[
+P+Q=I_{10},\qquad \operatorname{rang}(P)=\operatorname{rang}(Q)=5.
+]
+
+Ils commutent exactement avec les cinq opérateurs (J_x,J_y,J_z,R,H).
+
+La factorisation exacte obtenue est :
+[
+S_2\simeq K^2\otimes K^5.
+]
+
+Dans cette base, les cinq opérateurs ont la forme :
+[
+X=I_2\otimes A_X,
+]
+où (A_X) est une matrice (5\times5) sur (K).
+
+Les deux blocs de dimension 5 portent donc exactement la même action de (SO(3)) et de (A_5).
+
+3. Algèbre du commutant
+
+Le commutant commun des cinq opérateurs sur (S_2) est :
+[
+\mathcal C=
+{M\in M_{10}(K):[M,X]=0
+\text{ pour }X=J_x,J_y,J_z,R,H}.
+]
+
+Sa dimension exacte est 4.
+
+Quatre matrices (P,U,V,Q) vérifient les relations d'unités matricielles :
+[
+E_{11}=P,\quad E_{12}=U,\quad
+E_{21}=V,\quad E_{22}=Q,
+]
+[
+E_{ij}E_{kl}=\delta_{jk}E_{il}.
+]
+
+Elles engendrent tout le commutant. Par conséquent :
+[
+\boxed{\mathcal C\simeq M_2(\mathbb Q(\sqrt5)).}
+]
+
+Cette identification est établie par des identités exactes, et non par une approximation numérique.
+
+4. Vérifications indépendantes
+
+Les certifications réalisées comprennent :
+
+- les trois relations de Lie de (SO(3)) ;
+- l'identité du Casimir (C=6I_5) sur chaque bloc réduit ;
+- l'action identique des générateurs (R,H) sur les deux blocs ;
+- les relations exactes des projecteurs et unités matricielles ;
+- la factorisation simultanée des cinq opérateurs ;
+- la vérification des empreintes SHA256 et l'intégrité de l'archive consolidée.
+
+L'archive "CERTIFICATION_STRUCTURE_S2_M2_Q_SQRT5.zip" contient les matrices, scripts, rapports et empreintes nécessaires à la reproduction des vérifications. Son manifeste comporte 41 fichiers, tous vérifiés sans erreur.
+
+5. Portée et limites
+
+Le résultat établit une structure algébrique précise dans une représentation issue du système des 39 tenseurs.
+
+L'algèbre (M_2(K)) est une structure classique ; l'intérêt spécifique de ce travail réside dans son apparition comme commutant commun des actions de (SO(3)) et de (A_5) sur le sous-espace construit à partir des tenseurs.
+
+Cette découverte constitue une piste en théorie des représentations et en physique mathématique. Elle ne constitue pas, à elle seule, un modèle physique quantique : une interprétation physique nécessiterait notamment de définir les états, les observables et leur signification.
+
+La nouveauté bibliographique de cette réalisation particulière reste à établir par une comparaison systématique avec la littérature.
