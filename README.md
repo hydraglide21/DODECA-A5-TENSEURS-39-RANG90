@@ -640,3 +640,261 @@ L'algèbre (M_2(K)) est une structure classique ; l'intérêt spécifique de ce 
 Cette découverte constitue une piste en théorie des représentations et en physique mathématique. Elle ne constitue pas, à elle seule, un modèle physique quantique : une interprétation physique nécessiterait notamment de définir les états, les observables et leur signification.
 
 La nouveauté bibliographique de cette réalisation particulière reste à établir par une comparaison systématique avec la littérature.
+Mise à jour scientifique — 25 décembre 2026
+
+12. Reconstruction exacte du sous-espace invariant (W_{71})
+
+À partir des 39 tenseurs originaux, cinq tenseurs de référence ont été utilisés pour construire un sous-espace par fermeture sous l'action infinitésimale de (SO(3)).
+
+Les calculs exacts donnent les dimensions successives :
+
+[
+15\longrightarrow49\longrightarrow71\longrightarrow71.
+]
+
+La stabilisation à la dimension 71 établit la fermeture de l'espace construit sous les trois opérateurs infinitésimaux (J_x,J_y,J_z).
+
+On obtient :
+
+[
+W_{71}\subset W_{90},
+\qquad \dim_K(W_{71})=71,
+]
+
+où (K=\mathbb Q(\sqrt5)).
+
+La base ambiante de (W_{71}) a été reconstruite et conservée dans les archives de certification.
+
+13. Raccordement exact de (W_{71}) à (W_{90})
+
+La relation entre les deux espaces a été établie explicitement, et non par une simple comparaison de dimensions.
+
+Soient :
+
+- (B), la matrice (132\times90) de la base exacte de (W_{90}) ;
+- (W), la matrice (132\times71) de la base ambiante de (W_{71}) ;
+- (C), la matrice (90\times71) des coordonnées de (W_{71}) dans la base de (W_{90}).
+
+L'identité fondamentale vérifiée exactement est :
+
+[
+\boxed{BC=W.}
+]
+
+Le quotient de dimension 19 est défini par une projection :
+
+[
+P\in M_{19\times90}(K).
+]
+
+Les contrôles exacts établissent :
+
+[
+PC=0,
+]
+
+[
+\operatorname{rang}(P)=19,
+\qquad
+\operatorname{rang}(C)=71.
+]
+
+Il en résulte :
+
+[
+\boxed{\operatorname{Im}(C)=\ker(P).}
+]
+
+Ainsi, le sous-espace (W_{71}) correspond exactement au noyau de la projection qui définit le quotient.
+
+On obtient donc la suite exacte :
+
+[
+0\longrightarrow W_{71}
+\longrightarrow W_{90}
+\overset{P}{\longrightarrow}V_{19}
+\longrightarrow0,
+]
+
+avec :
+
+[
+\boxed{V_{19}=W_{90}/W_{71}.}
+]
+
+Cette identité constitue le raccordement matriciel central entre la construction de dimension 90 et le quotient de dimension 19.
+
+14. Action du groupe des rotations du cube sur (W_{71})
+
+Le groupe des 24 rotations propres du cube, isomorphe à (S_4), a été reconstruit et ses matrices d'action ont été déterminées exactement sur (W_{71}).
+
+Pour chaque rotation (g), les matrices induites vérifient :
+
+[
+T_{90}(g)C=CT_{71}(g).
+]
+
+Les 24 identités d'entrelacement ont été vérifiées dans le corps exact :
+
+[
+K=\mathbb Q(\sqrt5).
+]
+
+La loi de groupe a également été vérifiée sur (W_{71}) :
+
+[
+T_{71}(g)T_{71}(h)=T_{71}(gh).
+]
+
+Résultat : 576 compositions contrôlées, aucune erreur exacte.
+
+La représentation sur (W_{71}) est donc explicitement raccordée à celle de (W_{90}).
+
+15. Action induite sur le quotient (V_{19})
+
+La projection (P) permet de construire les matrices induites sur le quotient de dimension 19.
+
+Pour les 24 rotations, l'identité de descente est :
+
+[
+\boxed{PT_{90}(g)=T_{19}(g)P.}
+]
+
+Les contrôles établissent :
+
+- la construction des 24 matrices de dimension 19 ;
+- la compatibilité avec la projection ;
+- la loi de groupe sur les 576 compositions ;
+- l'identité de la rotation neutre ;
+- l'exactitude des calculs dans (\mathbb Q(\sqrt5)).
+
+La représentation de dimension 19 est donc une représentation quotient effectivement construite à partir de (W_{90}), et non une représentation définie indépendamment.
+
+16. Structure exacte du commutant sur (V_{19})
+
+Le commutant de l'action de (S_4) sur (V_{19}) a été calculé exactement sur (K).
+
+Le système linéaire associé comporte 361 inconnues et 8664 équations. Sa résolution exacte donne :
+
+[
+\dim_K\operatorname{End}{S_4}(V{19})=20.
+]
+
+Le centre de cette algèbre est de dimension 4.
+
+Quatre idempotents centraux exacts ont été construits. Leurs rangs sont :
+
+[
+3,\quad6,\quad9,\quad1.
+]
+
+La structure algébrique obtenue est :
+
+[
+\boxed{
+\mathcal A\simeq
+K\oplus M_3(K)\oplus M_3(K)\oplus K.
+}
+]
+
+Cette décomposition est établie par les calculs exacts du commutant et de son centre.
+
+Elle caractérise la structure de l'algèbre des opérateurs qui commutent avec l'action considérée sur le quotient (V_{19}).
+
+17. Archives des nouvelles certifications
+
+Les certifications et sauvegardes suivantes documentent les étapes de cette construction :
+
+Archive| Objet
+"SAUVEGARDE_CALCUL_W71_DANS_W90_6CPU_20261225.zip"| Coordonnées de (W_{71}) dans (W_{90}), identité (BC=W), noyau de (P)
+"SAUVEGARDE_ACTION_S4_W71_V1.zip"| Construction des 24 matrices induites sur (W_{71})
+"CERTIFICATION_LOI_GROUPE_W71_V1.zip"| Vérification des 576 compositions sur (W_{71})
+"CERTIFICATION_ENTRELACEMENT_W90_W71_V1.zip"| Vérification de (T_{90}(g)C=CT_{71}(g))
+"CERTIFICATION_LOI_GROUPE_V19_V1.zip"| Vérification de la loi de groupe sur (V_{19})
+"CERTIFICATION_FINALE_PROVENANCE.zip"| Certification historique du quotient distinct (W_{90}/W_{80}), de dimension 10
+
+Les empreintes SHA-256 sont conservées dans les manifestes ou rapports associés aux archives.
+
+Empreintes principales
+
+- Matrice (C), coordonnées de (W_{71}) dans (W_{90}) :
+  
+  "6979a291e9a9444b1e3cb9fcef8435b0264b543b43c43a77aa32e877a1c50ca1"
+
+- Matrice (P), projection sur (V_{19}) :
+  
+  "8fe18f676b8cd382eaab9179966a425542443569077bf4c3ae9cbf598fb25e4b"
+
+- Archive de la loi de groupe sur (W_{71}) :
+  
+  "785c325acd0e75dc4d3c0c6a342d3bc94eb1a07704c264b4dbb96e2ae61462b1"
+
+- Archive de l'entrelacement (W_{90}/W_{71}) :
+  
+  "75dd79cb68afefdf7bb37d78c2e3ba61f63165540fb34b7ca7a6806759eb5984"
+
+- Archive de la loi de groupe sur (V_{19}) :
+  
+  "3ee828fdcb62e0c4033bb0161d7d8099e3ae2d3c4299f62962c2f19d90830292"
+
+18. Synthèse générale des constructions
+
+Les résultats documentés dans ce dépôt comprennent désormais plusieurs niveaux de construction exacte :
+
+[
+\begin{aligned}
+&\text{39 tenseurs originaux}\
+&\qquad\downarrow\
+&W_{90}\subset K^{132}\
+&\qquad\downarrow\
+&W_{71}\subset W_{90}\
+&\qquad\downarrow\
+&V_{19}=W_{90}/W_{71}\
+&\qquad\downarrow\
+&\mathcal A=
+\operatorname{End}{S_4}(V{19}).
+\end{aligned}
+]
+
+Avec :
+
+[
+\dim W_{90}=90,\qquad
+\dim W_{71}=71,\qquad
+\dim V_{19}=19,
+]
+
+et :
+
+[
+\boxed{
+\mathcal A\simeq
+K\oplus M_3(K)\oplus M_3(K)\oplus K.
+}
+]
+
+En parallèle, la construction historique du quotient :
+
+[
+W_{90}/W_{80}
+]
+
+de dimension 10 reste conservée et documentée séparément, notamment avec sa décomposition en deux représentations équivalentes de dimension 5.
+
+Les deux quotients ne doivent pas être confondus.
+
+19. Portée et limites
+
+Ces résultats établissent une construction algébrique exacte issue des 39 tenseurs initiaux, avec des espaces invariants, des applications quotient, des entrelaceurs et des algèbres de commutants explicitement calculés.
+
+Ils constituent une base pour poursuivre l'étude des relations entre les symétries icosaédriques, les rotations du cube, les représentations de (SO(3)) et les structures algébriques associées.
+
+La nouveauté bibliographique des constructions particulières reste à établir par comparaison systématique avec la littérature.
+
+De même, les résultats algébriques ne constituent pas à eux seuls un modèle physique quantique. Une interprétation physique demanderait des hypothèses et des structures supplémentaires.
+
+Les 39 tenseurs canoniques n'ont pas été modifiés.
+
+---
+
+État scientifique au 25 décembre 2026 : les raccordements matriciels (W_{90}\to W_{71}\to V_{19}), les actions induites du groupe des rotations du cube et la structure exacte du commutant sur (V_{19}) ont fait l'objet de certifications séparées.
