@@ -1,900 +1,845 @@
 DODECA-A5-TENSEURS-39-RANG90
 
-Fermeture exacte sous le groupe icosaédrique A5 de 39 tenseurs polynomiaux symétriques
+Construction exacte de représentations, sous-espaces invariants et algèbres de commutants sur (\mathbb Q(\sqrt5))
 
-Projet : étude algébrique et représentationnelle des tenseurs associés au « dodécaèdre magique ».
-
-Corps de calcul exact : (\mathbb{Q}(\sqrt{5}))
-
-État des résultats : certifications exactes des espaces invariants de dimensions 90 et 80, de leur décomposition en représentations irréductibles, et construction explicite du quotient de dimension 10, décomposé en deux représentations équivalentes de dimension 5.
+Projet de recherche en algèbre linéaire exacte, théorie des représentations et géométrie des tenseurs.
 
 ---
 
-1. Objet du projet
+1. Présentation générale
 
-Ce dépôt documente l'étude de 39 tenseurs polynomiaux symétriques (3\times3), soumis à l'action du groupe icosaédrique (A_5).
+Ce projet étudie une famille de 39 tenseurs symétriques à coefficients rationnels, leurs orbites sous le groupe alterné (A_5), les sous-espaces invariants qu'ils engendrent et les structures algébriques induites par différentes actions de groupes.
 
-L'objectif est de déterminer exactement :
+Le calcul est effectué sur le corps exact :
 
-- l'espace vectoriel engendré par les tenseurs et leurs images sous (A_5) ;
-- les dimensions et les propriétés de stabilité des sous-espaces obtenus ;
-- la structure en représentations irréductibles de ces espaces ;
-- les relations entre les sous-espaces de dimensions 90 et 80 ;
-- la structure représentationnelle du quotient de dimension 10 ;
-- le rôle de l'automorphisme de Galois de (\mathbb{Q}(\sqrt5)).
+[
+K=\mathbb Q(\sqrt5).
+]
 
-Les calculs sont effectués dans le corps exact (\mathbb{Q}(\sqrt5)), et non par approximation flottante.
+L'objectif est de construire et de certifier une chaîne de transformations algébriques à partir des tenseurs originaux, sans modifier leurs coefficients.
 
-2. Données initiales
+La construction principale étudiée est :
 
-Le jeu de données canonique est :
+[
+(T_{01},\ldots,T_{39})
+\longrightarrow W_{90}
+\longrightarrow W_{71}
+\longrightarrow V_{19}
+\longrightarrow \operatorname{End}{S_4}(V{19}).
+]
+
+Le résultat central est l'obtention d'un quotient de dimension 19, muni d'une action exacte de (S_4), dont le commutant possède une structure algébrique déterminée exactement.
+
+L'ensemble des calculs repose sur des identités vérifiées dans le corps (K), et non sur des approximations numériques.
+
+---
+
+2. Les 39 tenseurs originaux
+
+Le fichier de référence est :
 
 "TENSEURS_39_V1.json"
 
-Il contient 39 tenseurs symétriques (3\times3).
+Schéma :
 
-La représentation polynomiale utilisée possède une dimension ambiante de 132, correspondant à 6 composantes indépendantes d'une matrice symétrique multipliées par 22 monômes de degrés 0, 2 et 4.
+"DODECA_TENSEURS_39_V1"
 
-Le groupe (A_5) est représenté par deux générateurs exacts (R) et (H), vérifiant :
+Il contient 39 tenseurs symétriques de taille (3\times3).
+
+Répartition :
+
+- T01 à T03 : degré 0 ;
+- T04 à T12 : degré 2 ;
+- T13 à T39 : degré 4.
+
+Les coefficients sont rationnels.
+
+La représentation des tenseurs dans l'espace ambiant utilise :
+
+[
+6\times22=132
+]
+
+coordonnées.
+
+Les résultats de référence sont :
+
+- nombre de tenseurs : 39 ;
+- nombre de coefficients rationnels non nuls : 566 ;
+- dimension de l'espace ambiant : 132 ;
+- rang exact de la famille : 39.
+
+Les tenseurs originaux sont conservés comme données de référence. Les constructions ultérieures ne changent pas leurs coefficients.
+
+---
+
+3. Action du groupe (A_5)
+
+Le groupe (A_5) est représenté sur le corps :
+
+[
+K=\mathbb Q(\sqrt5).
+]
+
+Les générateurs utilisés sont (R) et (H), satisfaisant :
 
 [
 R^5=I,\qquad H^2=I,\qquad (RH)^3=I.
 ]
 
-Les 60 éléments distincts du groupe ont été reconstruits et vérifiés.
+Le groupe possède 60 éléments.
 
-3. Premier résultat : espace invariant de dimension 90
-
-La fermeture sous (A_5) des 39 tenseurs donne :
+L'étude des orbites des 39 tenseurs conduit à :
 
 [
-W_{90}\subset\mathbb{Q}(\sqrt5)^{132},
-\qquad \dim W_{90}=90.
+39\times60=2340
 ]
 
-Les résultats certifiés comprennent :
+images.
 
-- 39 tenseurs initiaux ;
-- 60 éléments distincts du groupe ;
-- 2340 images calculées ;
-- une matrice de travail de dimension (132\times2340) ;
-- une base exacte de dimension 90 ;
-- la stabilité exacte sous les générateurs (R) et (H).
-
-Le caractère de cette représentation, dans l'ordre des classes ((1A,2A,3A,5A,5B)), est :
+La matrice globale des images est de taille :
 
 [
-\chi_{W_{90}}=
-\left(
-90,\ 6,\ -3,
--\frac{5+\sqrt5}{2},
--\frac{5-\sqrt5}{2}
-\right).
+132\times2340.
 ]
 
-La certification initiale et ses contre-vérifications sont conservées dans les archives du dépôt.
-
-4. Deuxième résultat : sous-espace invariant de dimension 80
-
-Un sous-espace invariant (W_{80}) a été construit à partir de l'intersection associée à la structure (S_3) de dimension 3.
-
-Les calculs établissent :
+Le rang exact obtenu est :
 
 [
-W_{80}\subset W_{90},
-\qquad \dim W_{80}=80.
+\boxed{\dim_K W_{90}=90.}
 ]
 
-La stabilité sous (R) et (H) a été vérifiée exactement.
-
-Le rang 80 est également soutenu par un certificat de rang modulaire : un mineur d'ordre 80 est non nul modulo (p=1,000,000,009).
-
-Le caractère obtenu est :
+La stabilité sous les générateurs est vérifiée :
 
 [
-\chi_{W_{80}}=
-\left(
-80,\ 4,\ -1,
--\frac{5+\sqrt5}{2},
--\frac{5-\sqrt5}{2}
-\right).
-]
-
-5. Décomposition irréductible de W80
-
-La décomposition exacte en représentations irréductibles de (A_5) est :
-
-[
-\boxed{
-W_{80}\cong
-\mathbf{1}\oplus 2V_3\oplus3V_{3'}
-\oplus6V_4\oplus8V_5
-}
-]
-
-Les dimensions des représentations irréductibles sont respectivement :
-
-[
-1,\quad3,\quad3,\quad4,\quad5.
-]
-
-La vérification dimensionnelle donne :
-
-[
-1+2(3)+3(3)+6(4)+8(5)=80.
-]
-
-Les projecteurs centraux exacts associés aux cinq types irréductibles ont été construits et vérifiés : idempotence, orthogonalité mutuelle, centralité et somme égale à l'identité.
-
-Les dimensions des composantes isotypiques sont :
-
-[
-1,\quad6,\quad9,\quad24,\quad40.
-]
-
-6. Conjugaison de Galois
-
-Le corps de calcul est :
-
-[
-K=\mathbb{Q}(\sqrt5).
-]
-
-Son automorphisme non trivial est :
-
-[
-\sigma:\sqrt5\longmapsto-\sqrt5.
-]
-
-La conjugaison de Galois échange les deux représentations irréductibles de dimension 3 :
-
-[
-V_3\longleftrightarrow V_{3'}.
-]
-
-Cette action a été vérifiée sur les projecteurs et sur la représentation exacte, en conjuguant également les coefficients des matrices de représentation.
-
-Une archive spécifique conserve les données et les vérifications de cette certification.
-
-7. Quotient de dimension 10 : construction explicite et décomposition
-
-L'inclusion (W_{80}\subset W_{90}) permet de considérer le quotient :
-
-[
-Q=W_{90}/W_{80}.
-]
-
-Son caractère est obtenu par différence :
-
-[
-\chi_Q=\chi_{W_{90}}-\chi_{W_{80}}
-=(10,2,-2,0,0).
-]
-
-La décomposition en représentations irréductibles donne :
-
-[
-\boxed{Q\cong 2V_5=V_5\oplus V_5.}
-]
-
-La dimension du quotient est donc exactement 10.
-
-7.1 Construction matricielle explicite
-
-La représentation induite sur le quotient a été construite dans une base de dimension 10.
-
-Les matrices exactes des générateurs sont :
-
-[
-R_{10}\in M_{10}(K),
+R(W_{90})\subseteq W_{90},
 \qquad
-H_{10}\in M_{10}(K).
+H(W_{90})\subseteq W_{90}.
 ]
 
-Les relations de groupe ont été vérifiées exactement :
+Les contrôles de rang donnent :
 
 [
-R_{10}^{5}=I_{10},
-\qquad
-H_{10}^{2}=I_{10},
-\qquad
-(R_{10}H_{10})^{3}=I_{10}.
-]
-
-Les matrices proviennent de la construction exacte du quotient à partir des données de (W_{90}) et (W_{80}).
-
-7.2 Commutant de la représentation quotient
-
-Le commutant de la représentation a été calculé exactement sur le corps (K).
-
-Une base calculée du commutant est conservée dans :
-
-"COMMUTANT_QUOTIENT_10/BASE_COMMUTANT.pkl"
-
-Les quatre matrices de cette base vérifient exactement les relations de commutation avec (R_{10}) et (H_{10}).
-
-La fermeture multiplicative des éléments calculés a également été vérifiée : l'identité appartient au commutant et les produits des éléments de la base restent dans cet espace.
-
-Précaution de certification : le rapport de vérification associé signale que l'indépendance linéaire des quatre vecteurs de la base n'a pas été vérifiée indépendamment dans cette archive. Cette réserve doit être conservée dans l'interprétation de la certification du commutant.
-
-7.3 Séparation en deux projecteurs exacts de rang 5
-
-Une combinaison exacte d'éléments du commutant a permis de construire deux projecteurs complémentaires (P) et (Q).
-
-Ils vérifient :
-
-[
-P^2=P,\qquad Q^2=Q,
+\operatorname{rang}[B\mid R(B)]=90,
 ]
 
 [
-P+Q=I_{10},
-\qquad PQ=QP=0.
+\operatorname{rang}[B\mid H(B)]=90.
 ]
 
-Leurs rangs exacts sont :
+Ici, (B) désigne une base de (W_{90}) dans l'espace ambiant.
 
-[
-\operatorname{rang}(P)=5,
-\qquad
-\operatorname{rang}(Q)=5.
-]
+Provenance de W90
 
-Ils commutent avec les générateurs :
+La provenance du sous-espace W90 est raccordée aux données originales.
 
-[
-PR_{10}=R_{10}P,\qquad PH_{10}=H_{10}P,
-]
+Les fichiers historiques comprennent notamment :
 
-[
-QR_{10}=R_{10}Q,\qquad QH_{10}=H_{10}Q.
-]
-
-Les deux sous-espaces images de ces projecteurs sont donc des sous-représentations invariantes de dimension 5.
-
-Les restrictions des générateurs sur ces deux sous-espaces vérifient également les relations du groupe (A_5).
-
-7.4 Équivalence explicite des deux représentations de dimension 5
-
-Un entrelaceur inversible (S) a été construit entre les deux représentations restreintes.
-
-Il vérifie :
-
-[
-SR_P=R_QS,
-\qquad
-SH_P=H_QS.
-]
-
-Son déterminant exact est :
-
-[
-\det(S)=\frac45\neq0.
-]
-
-L'espace des entrelaceurs entre les deux représentations est de dimension 1.
-
-Les deux représentations de dimension 5 sont donc explicitement équivalentes :
-
-[
-\boxed{
-\operatorname{Im}(P)\cong\operatorname{Im}(Q)\cong V_5.
-}
-]
-
-On obtient ainsi une réalisation constructive de :
-
-[
-\boxed{
-W_{90}/W_{80}\cong V_5\oplus V_5.
-}
-]
-
-Les certifications détaillées de la décomposition et de l'équivalence sont conservées dans les archives :
-
-- "CERTIFICATION_DECOMPOSITION_A5_10_EN_2x5.zip"
-- "CERTIFICATION_EQUIVALENCE_A5_2x5.zip"
-
-Une archive de synthèse regroupe ces deux certifications :
-
-- "CERTIFICATION_GLOBALE_QUOTIENT_A5_DIM10.zip"
-
-Cette archive globale est une synthèse des deux certifications détaillées et ne remplace pas leurs contenus respectifs.
-
-8. Archives de certification disponibles
-
-Certifications principales
-
-- "CERTIFICATION_A5_RANG80_2026-12-16.zip"
-- "CERTIFICATION_REPRESENTATION_A5_W80_2026-12-16.zip"
-- "CERTIFICATION_QUOTIENT_A5_DIM10_2026-12-16.zip"
-- "CERTIFICATION_RANG33_A5_2026-12-16.zip"
-- "CERTIFICATION_STABILITE_A5_EXACTE_2026-12-13.zip"
-
-Certifications du quotient de dimension 10
-
-- "CERTIFICATION_DECOMPOSITION_A5_10_EN_2x5.zip"
-- "CERTIFICATION_EQUIVALENCE_A5_2x5.zip"
-- "CERTIFICATION_GLOBALE_QUOTIENT_A5_DIM10.zip"
-
-Certification de Galois W80
-
-Les cinq fragments déposés sont :
-
-- "CERTIFICATION_GALOIS_W80_PARTIE_01.zip"
-- "CERTIFICATION_GALOIS_W80_PARTIE_02.zip"
-- "CERTIFICATION_GALOIS_W80_PARTIE_03.zip"
-- "CERTIFICATION_GALOIS_W80_PARTIE_04.zip"
-- "CERTIFICATION_GALOIS_W80_PARTIE_05_METADATA.zip"
-
-Ils doivent être conservés ensemble pour la reconstruction et la vérification de l'archive correspondante.
-
-Archives historiques et contre-vérifications
-
-Le dépôt conserve également les archives relatives :
-
-- à la fermeture initiale de rang 90 ;
-- aux classes d'ordre 5 de (A_5) ;
-- à l'intersection et à l'inclusion de dimension 80 ;
-- à la contre-vérification indépendante V4 ;
-- aux représentations cubiques.
-
-Ces archives historiques sont conservées pour assurer la traçabilité du travail.
-
-9. Reproductibilité et vérification
-
-Les fichiers sources principaux comprennent notamment :
-
-- "TENSEURS_39_V1.json"
-- "fermeture_complete_A5_39.py"
-- "recalcul_independant_rang90.py"
-- "audit_rang33_final.py"
-- "reprise_conversion_base33_exacte.py"
+- "JOURNAL/base_exacte_90.pkl"
+- "indices_base_90.pkl"
+- "JOURNAL/certification_stabilite_A5.log"
+- "JOURNAL/RESULTAT_CERTIFICATION_A5.json"
 - "test_A5_dimension89.py"
 
-Les archives de certification contiennent les bases, matrices, rapports, journaux et données nécessaires aux contrôles correspondants.
+Les sources historiques "TENSEURS_39_V1.json" et "test_A5_dimension89.py" ont été comparées aux versions actuelles : leurs empreintes SHA256 sont identiques.
 
-Les empreintes SHA-256 doivent être vérifiées à partir des manifestes fournis avec les archives lorsqu'ils sont présents.
+La base exacte W90 a également été retrouvée avec son empreinte canonique :
 
-Les résultats exacts doivent être distingués des contrôles numériques ou modulaires utilisés comme certificats complémentaires.
+"1d950ffe7709c68516871b9f6b486bb82d95ba7b847e1ffe08dc00304240dcd6"
 
-10. Travaux restant ouverts
+La certification historique confirme le rang 90 et la stabilité sous les générateurs de (A_5).
 
-Les résultats précédents permettent désormais de considérer comme achevées les étapes suivantes :
-
-- construction des matrices induites exactes de dimension 10 ;
-- vérification des relations des générateurs sur le quotient ;
-- calcul du commutant et étude de sa structure multiplicative ;
-- construction de deux projecteurs complémentaires de rang 5 ;
-- construction d'un entrelaceur explicite entre les deux copies ;
-- certification de l'équivalence des deux représentations de dimension 5.
-
-Les pistes de recherche restant ouvertes sont :
-
-1. Étudier plus précisément les liens entre cette construction et les représentations des matrices symétriques traceless (3\times3) sous l'action icosaédrique.
-2. Relier plus directement les résultats (A_5) à la structure initiale du cube magique (3\times3\times3).
-3. Étudier la portée mathématique et l'originalité des constructions par comparaison avec la littérature scientifique.
-4. Approfondir les propriétés algébriques du commutant et documenter indépendamment l'indépendance linéaire de sa base calculée.
-
-Aucune revendication de priorité ou de nouveauté historique n'est formulée sans étude bibliographique spécifique.
-
-11. Conclusion
-
-Le travail a permis de partir de 39 tenseurs polynomiaux symétriques et de construire leur fermeture exacte sous le groupe icosaédrique (A_5), dans un espace de dimension ambiante 132.
-
-Les résultats établissent :
-
-[
-\dim W_{90}=90,
-\qquad
-\dim W_{80}=80,
-]
-
-avec :
-
-[
-W_{80}\subset W_{90}.
-]
-
-Le quotient obtenu est :
-
-[
-Q=W_{90}/W_{80},
-\qquad
-\dim Q=10.
-]
-
-Sa structure représentationnelle est identifiée et réalisée explicitement :
-
-[
-\boxed{Q\cong V_5\oplus V_5.}
-]
-
-Cette décomposition est accompagnée de deux projecteurs exacts complémentaires de rang 5 et d'un entrelaceur inversible explicite établissant l'équivalence des deux représentations.
-
-L'ensemble constitue une construction algébrique et représentationnelle certifiée, destinée à poursuivre l'étude des relations entre les tenseurs, le groupe icosaédrique (A_5), le dodécaèdre et le cube magique.
+Réserve méthodologique : les anciens blocs d'orbites sauvegardés n'ont pas tous fait l'objet d'une comparaison individuelle avec un recalcul indépendant. La provenance de la base finale est néanmoins raccordée aux sources originales et à leurs empreintes.
 
 ---
 
-Dépôt de recherche :
-https://github.com/hydraglide21/DODECA-A5-TENSEURS-39-RANG90
+4. Espace ambiant et certification de W90
 
-Dernière synthèse scientifique : 17 décembre 2026.
-Découverte algébrique : réalisation explicite de (M_2(\mathbb Q(\sqrt5)))
+L'espace ambiant est de dimension 132.
 
-Date : 22 décembre 2026
-
-1. Cadre mathématique
-
-À partir des 39 tenseurs originaux, une construction exacte sur le corps
+Une base de W90 est représentée par une matrice :
 
 [
-K=\mathbb Q(\sqrt5)
+B\in M_{132,90}(K).
 ]
 
-a permis d'obtenir un quotient de dimension 19, muni simultanément d'actions de (A_5) et de (SO(3)).
-
-La représentation de (SO(3)) se décompose en :
+Le complément de contraintes est décrit par une matrice :
 
 [
-19=2\dim(V_2)+\dim(V_4)=10+9.
+L\in M_{42,132}(K).
 ]
 
-On considère la composante isotypique de dimension 10, notée (S_2).
-
-2. Commutant commun
-
-Le commutant des cinq opérateurs (J_x,J_y,J_z,R,H), restreints à (S_2), a été calculé exactement sur (K).
+Les résultats certifiés sont :
 
 [
-\mathcal C=
-{X\in M_{10}(K):[X,J_x]=[X,J_y]=[X,J_z]=[X,R]=[X,H]=0}.
-]
-
-Résultat certifié :
-
-[
-\boxed{\dim_K(\mathcal C)=4}.
-]
-
-Les quatre matrices d'une base ont été vérifiées individuellement. Les 16 produits de base ont été reconstruits dans cette base, établissant la fermeture multiplicative.
-
-3. Décomposition en deux blocs de dimension 5
-
-Deux projecteurs exacts (P,Q) satisfont :
-
-[
-P^2=P,\qquad Q^2=Q,
+\operatorname{rang}(B)=90,
 ]
 
 [
-PQ=QP=0,\qquad P+Q=I_{10},
-]
-
-avec :
-
-[
-\operatorname{rang}(P)=\operatorname{rang}(Q)=5.
-]
-
-Ils donnent la décomposition :
-
-[
-S_2=\operatorname{Im}(P)\oplus\operatorname{Im}(Q).
-]
-
-4. Construction explicite des unités matricielles
-
-Deux opérateurs exacts (U,V) ont été construits et normalisés de manière à vérifier :
-
-[
-PUQ=U,\qquad QVP=V,
+\operatorname{rang}(L)=42,
 ]
 
 [
-UV=P,\qquad VU=Q.
+LB=0.
 ]
 
-En posant :
+On retrouve ainsi :
 
 [
-E_{11}=P,\quad E_{12}=U,\quad
-E_{21}=V,\quad E_{22}=Q,
+132=90+42.
 ]
 
-on obtient les 16 relations :
+La matrice (L) décrit les 42 contraintes indépendantes qui annihilent W90.
+
+Les fichiers de certification comprennent notamment :
+
+"CERTIFICATION_EQUATIONS_W90_20261218"
+
+Empreinte SHA256 de la matrice des contraintes :
+
+"b7de21c82a353cbc5d876f5b6f4fc813417ffc85fefd940bce97bfef6dcd6c2e"
+
+---
+
+5. Reconstruction géométrique de W71
+
+Une seconde construction part de cinq tenseurs originaux sélectionnés :
 
 [
-\boxed{E_{ij}E_{kl}=\delta_{jk}E_{il}}.
+T_{01},\ T_{04},\ T_{13},\ T_{15},\ T_{17}.
 ]
 
-Les quatre matrices sont linéairement indépendantes sur (K). Elles constituent donc une base de l'algèbre du commutant.
+Leur fermeture sous l'action infinitésimale de (SO(3)) conduit à un sous-espace de dimension 71.
 
-Il en résulte l'isomorphisme explicite :
-
-[
-\boxed{\mathcal C\simeq M_2(\mathbb Q(\sqrt5))}.
-]
-
-Cette identification est établie par construction des unités matricielles, et non par la seule comparaison des dimensions.
-
-5. Équivariance simultanée
-
-Les quatre unités matricielles commutent exactement avec les cinq opérateurs :
-
-[
-J_x,\ J_y,\ J_z,\ R,\ H.
-]
-
-La certification a contrôlé les 20 relations de commutation, sans défaut.
-
-6. Archive de certification
-
-Archive :
-
-"CERTIFICATION_FINALE_M2_Q_SQRT5.zip"
-
-Contenu : 17 fichiers comprenant les matrices exactes, le vérificateur indépendant et les rapports de certification.
-
-SHA256 :
-
-"a6bf34b855d3d6f60c51c4826146cddcb7db292e5b18db9e21ec8b8a2a3b6dd9"
-
-Le test d'intégrité ZIP a réussi.
-
-7. Portée et questions ouvertes
-
-Ce résultat établit une structure matricielle non commutative de dimension 4 dans le commutant commun des actions de (A_5) et de (SO(3)), sur la composante de dimension 10 du quotient de dimension 19.
-
-Il fournit une structure algébrique exacte susceptible d'être étudiée dans le cadre de la physique mathématique et des représentations.
-
-La nouveauté bibliographique de cette réalisation particulière reste à examiner. Il reste également à étudier les conséquences de cette structure pour les opérateurs, les représentations et les constructions issues des 39 tenseurs originaux.
-
-Important : les 39 tenseurs canoniques n'ont pas été modifiés dans cette construction.
-Résultat algébrique exact — Structure (M_2(\mathbb{Q}(\sqrt5)))
-
-Date : 22–23 décembre 2026
-
-1. Cadre
-
-À partir des 39 tenseurs originaux, conservés sans modification, une construction exacte sur le corps (K=\mathbb{Q}(\sqrt5)) a conduit à un quotient de dimension 19, muni de cinq opérateurs :
-[
-J_x,\ J_y,\ J_z,\ R,\ H.
-]
-
-Les trois premiers représentent l'action infinitésimale de (SO(3)), tandis que (R,H) sont les générateurs de l'action de (A_5).
-
-Un sous-espace invariant (S_2) de dimension 10 a été identifié et certifié.
-
-2. Décomposition en deux blocs de dimension 5
-
-Sur (S_2), deux projecteurs complémentaires (P,Q) ont été construits :
-[
-P^2=P,\quad Q^2=Q,\quad PQ=QP=0,
-]
-[
-P+Q=I_{10},\qquad \operatorname{rang}(P)=\operatorname{rang}(Q)=5.
-]
-
-Ils commutent exactement avec les cinq opérateurs (J_x,J_y,J_z,R,H).
-
-La factorisation exacte obtenue est :
-[
-S_2\simeq K^2\otimes K^5.
-]
-
-Dans cette base, les cinq opérateurs ont la forme :
-[
-X=I_2\otimes A_X,
-]
-où (A_X) est une matrice (5\times5) sur (K).
-
-Les deux blocs de dimension 5 portent donc exactement la même action de (SO(3)) et de (A_5).
-
-3. Algèbre du commutant
-
-Le commutant commun des cinq opérateurs sur (S_2) est :
-[
-\mathcal C=
-{M\in M_{10}(K):[M,X]=0
-\text{ pour }X=J_x,J_y,J_z,R,H}.
-]
-
-Sa dimension exacte est 4.
-
-Quatre matrices (P,U,V,Q) vérifient les relations d'unités matricielles :
-[
-E_{11}=P,\quad E_{12}=U,\quad
-E_{21}=V,\quad E_{22}=Q,
-]
-[
-E_{ij}E_{kl}=\delta_{jk}E_{il}.
-]
-
-Elles engendrent tout le commutant. Par conséquent :
-[
-\boxed{\mathcal C\simeq M_2(\mathbb Q(\sqrt5)).}
-]
-
-Cette identification est établie par des identités exactes, et non par une approximation numérique.
-
-4. Vérifications indépendantes
-
-Les certifications réalisées comprennent :
-
-- les trois relations de Lie de (SO(3)) ;
-- l'identité du Casimir (C=6I_5) sur chaque bloc réduit ;
-- l'action identique des générateurs (R,H) sur les deux blocs ;
-- les relations exactes des projecteurs et unités matricielles ;
-- la factorisation simultanée des cinq opérateurs ;
-- la vérification des empreintes SHA256 et l'intégrité de l'archive consolidée.
-
-L'archive "CERTIFICATION_STRUCTURE_S2_M2_Q_SQRT5.zip" contient les matrices, scripts, rapports et empreintes nécessaires à la reproduction des vérifications. Son manifeste comporte 41 fichiers, tous vérifiés sans erreur.
-
-5. Portée et limites
-
-Le résultat établit une structure algébrique précise dans une représentation issue du système des 39 tenseurs.
-
-L'algèbre (M_2(K)) est une structure classique ; l'intérêt spécifique de ce travail réside dans son apparition comme commutant commun des actions de (SO(3)) et de (A_5) sur le sous-espace construit à partir des tenseurs.
-
-Cette découverte constitue une piste en théorie des représentations et en physique mathématique. Elle ne constitue pas, à elle seule, un modèle physique quantique : une interprétation physique nécessiterait notamment de définir les états, les observables et leur signification.
-
-La nouveauté bibliographique de cette réalisation particulière reste à établir par une comparaison systématique avec la littérature.
-Mise à jour scientifique — 25 décembre 2026
-
-12. Reconstruction exacte du sous-espace invariant (W_{71})
-
-À partir des 39 tenseurs originaux, cinq tenseurs de référence ont été utilisés pour construire un sous-espace par fermeture sous l'action infinitésimale de (SO(3)).
-
-Les calculs exacts donnent les dimensions successives :
+La succession des dimensions obtenues est :
 
 [
 15\longrightarrow49\longrightarrow71\longrightarrow71.
 ]
 
-La stabilisation à la dimension 71 établit la fermeture de l'espace construit sous les trois opérateurs infinitésimaux (J_x,J_y,J_z).
+La dernière étape confirme la stabilité.
 
-On obtient :
+Les trois opérateurs infinitésimaux sont :
 
 [
-W_{71}\subset W_{90},
-\qquad \dim_K(W_{71})=71,
+J_x,\qquad J_y,\qquad J_z.
 ]
 
-où (K=\mathbb Q(\sqrt5)).
+Le sous-espace reconstruit est stable sous ces trois opérateurs.
 
-La base ambiante de (W_{71}) a été reconstruite et conservée dans les archives de certification.
+On obtient donc :
 
-13. Raccordement exact de (W_{71}) à (W_{90})
+[
+\boxed{\dim_K W_{71}=71.}
+]
 
-La relation entre les deux espaces a été établie explicitement, et non par une simple comparaison de dimensions.
+La reconstruction est effectuée dans l'espace ambiant de dimension 132.
 
-Soient :
+Fichiers de référence :
 
-- (B), la matrice (132\times90) de la base exacte de (W_{90}) ;
-- (W), la matrice (132\times71) de la base ambiante de (W_{71}) ;
-- (C), la matrice (90\times71) des coordonnées de (W_{71}) dans la base de (W_{90}).
+- "B71_BASE_AMBIANTE_132.pkl"
+- "RAPPORT_RECONSTRUCTION_W71.json"
 
-L'identité fondamentale vérifiée exactement est :
+Répertoire de certification :
+
+"CERTIFICATION_RECONSTRUCTION_W71_B3_SO3"
+
+Cette construction établit le raccordement entre les tenseurs sélectionnés, la fermeture infinitésimale et le sous-espace W71.
+
+---
+
+6. Raccordement exact de W71 à W90
+
+Cette étape constitue un raccordement essentiel de la construction.
+
+On dispose de :
+
+[
+B\in M_{132,90}(K),
+]
+
+matrice de base de W90, et de :
+
+[
+W\in M_{132,71}(K),
+]
+
+matrice de base ambiante de W71.
+
+Le calcul construit :
+
+[
+C\in M_{90,71}(K)
+]
+
+telle que :
 
 [
 \boxed{BC=W.}
 ]
 
-Le quotient de dimension 19 est défini par une projection :
+La projection vers le quotient est représentée par :
 
 [
-P\in M_{19\times90}(K).
+P\in M_{19,90}(K).
 ]
 
-Les contrôles exacts établissent :
+Les identités vérifiées exactement sont :
 
 [
-PC=0,
+BC=W,
 ]
+
+[
+PC=0.
+]
+
+Les rangs sont :
 
 [
 \operatorname{rang}(P)=19,
-\qquad
+]
+
+[
+\operatorname{rang}(W)=71,
+]
+
+[
 \operatorname{rang}(C)=71.
 ]
 
 Il en résulte :
 
 [
-\boxed{\operatorname{Im}(C)=\ker(P).}
+\operatorname{Im}(C)=\ker(P).
 ]
 
-Ainsi, le sous-espace (W_{71}) correspond exactement au noyau de la projection qui définit le quotient.
+Dans les coordonnées de W90 :
 
-On obtient donc la suite exacte :
+[
+\boxed{W_{71}=\ker(P).}
+]
+
+La dimension vérifie :
+
+[
+90=71+19.
+]
+
+On obtient ainsi la suite exacte :
 
 [
 0\longrightarrow W_{71}
 \longrightarrow W_{90}
 \overset{P}{\longrightarrow}V_{19}
-\longrightarrow0,
+\longrightarrow0.
 ]
 
-avec :
+Le quotient est donc :
 
 [
 \boxed{V_{19}=W_{90}/W_{71}.}
 ]
 
-Cette identité constitue le raccordement matriciel central entre la construction de dimension 90 et le quotient de dimension 19.
+Fichiers et certification
 
-14. Action du groupe des rotations du cube sur (W_{71})
+Répertoire :
 
-Le groupe des 24 rotations propres du cube, isomorphe à (S_4), a été reconstruit et ses matrices d'action ont été déterminées exactement sur (W_{71}).
+"CALCUL_W71_DANS_W90_6CPU_V1"
 
-Pour chaque rotation (g), les matrices induites vérifient :
+Matrice :
+
+"C_COORDONNEES_90x71.pkl"
+
+Empreinte SHA256 :
+
+"6979a291e9a9444b1e3cb9fcef8435b0264b543b43c43a77aa32e877a1c50ca1"
+
+Rapport :
+
+"RAPPORT_CERTIFICATION.json"
+
+Archive :
+
+"SAUVEGARDE_CALCUL_W71_DANS_W90_6CPU_20261225.zip"
+
+SHA256 de l'archive :
+
+"91840cba0b52ecaf7ee0a951e6433735d3b87cecbfd30b7a31617397dfa6e455"
+
+Le rapport confirme les identités exactes, les rangs et l'égalité entre W71 et le noyau de la projection.
+
+---
+
+7. Action de S4 sur W90
+
+Les 24 rotations du cube sont utilisées pour construire une action du groupe (S_4).
+
+Les matrices correspondantes dans les coordonnées de W90 sont notées :
 
 [
-T_{90}(g)C=CT_{71}(g).
+T_{90}(g),\qquad g\in S_4.
 ]
 
-Les 24 identités d'entrelacement ont été vérifiées dans le corps exact :
+Les 24 matrices sont construites et leur loi de groupe est vérifiée.
+
+Le nombre de compositions contrôlées est :
 
 [
-K=\mathbb Q(\sqrt5).
+24\times24=576.
 ]
 
-La loi de groupe a également été vérifiée sur (W_{71}) :
+La loi de groupe est satisfaite exactement.
+
+Les fichiers de référence comprennent :
+
+"CHECKPOINT_ROTATIONS_QUOTIENT_19_V3.pkl"
+
+SHA256 :
+
+"62ae970c3f332555e071c2ad524266615fe51919ea41e34237ef455c4bc33d61"
+
+---
+
+8. Action de S4 sur W71
+
+L'action sur W71 est construite à partir du raccordement :
 
 [
-T_{71}(g)T_{71}(h)=T_{71}(gh).
+C\in M_{90,71}(K).
 ]
 
-Résultat : 576 compositions contrôlées, aucune erreur exacte.
+Pour chaque rotation (g), une matrice :
 
-La représentation sur (W_{71}) est donc explicitement raccordée à celle de (W_{90}).
+[
+T_{71}(g)\in M_{71,71}(K)
+]
 
-15. Action induite sur le quotient (V_{19})
+est obtenue.
 
-La projection (P) permet de construire les matrices induites sur le quotient de dimension 19.
+L'identité fondamentale vérifiée est :
 
-Pour les 24 rotations, l'identité de descente est :
+[
+\boxed{T_{90}(g)C=CT_{71}(g).}
+]
+
+Les 24 identités sont vérifiées exactement.
+
+La loi de groupe est également contrôlée :
+
+[
+T_{71}(g_1g_2)
+
+T_{71}(g_1)T_{71}(g_2).
+]
+
+Les 576 compositions sont vérifiées sans erreur.
+
+Archives :
+
+- "SAUVEGARDE_ACTION_S4_W71_V1.zip"
+- "CERTIFICATION_LOI_GROUPE_W71_V1.zip"
+
+SHA256 :
+
+"bc7303cbabe5f843e0c9bc25a9d8a0fd8205c9236cfed30668e21f79214d64f9"
+
+"785c325acd0e75dc4d3c0c6a342d3bc94eb1a07704c264b4dbb96e2ae61462b1"
+
+---
+
+9. Action induite sur le quotient V19
+
+Le quotient est défini par :
+
+[
+V_{19}=W_{90}/W_{71}.
+]
+
+La projection est :
+
+[
+P\in M_{19,90}(K).
+]
+
+Les matrices de l'action induite sont :
+
+[
+T_{19}(g)\in M_{19,19}(K).
+]
+
+L'identité d'entrelacement vérifiée est :
 
 [
 \boxed{PT_{90}(g)=T_{19}(g)P.}
 ]
 
-Les contrôles établissent :
+Cette identité est vérifiée pour les 24 rotations.
 
-- la construction des 24 matrices de dimension 19 ;
-- la compatibilité avec la projection ;
-- la loi de groupe sur les 576 compositions ;
-- l'identité de la rotation neutre ;
-- l'exactitude des calculs dans (\mathbb Q(\sqrt5)).
-
-La représentation de dimension 19 est donc une représentation quotient effectivement construite à partir de (W_{90}), et non une représentation définie indépendamment.
-
-16. Structure exacte du commutant sur (V_{19})
-
-Le commutant de l'action de (S_4) sur (V_{19}) a été calculé exactement sur (K).
-
-Le système linéaire associé comporte 361 inconnues et 8664 équations. Sa résolution exacte donne :
+La loi de groupe est contrôlée par :
 
 [
-\dim_K\operatorname{End}{S_4}(V{19})=20.
+T_{19}(g_1g_2)
+
+T_{19}(g_1)T_{19}(g_2).
 ]
 
-Le centre de cette algèbre est de dimension 4.
+Les 576 compositions sont vérifiées exactement.
 
-Quatre idempotents centraux exacts ont été construits. Leurs rangs sont :
+La section utilisée pour le raccordement vérifie également :
+
+[
+PS=I_{19}.
+]
+
+Les matrices quotient et leurs rapports sont conservés dans :
+
+- "MATRICES_ROTATIONS_QUOTIENT_19_V4.pkl"
+- "RAPPORT_ACTION_ROTATIONS_QUOTIENT_19_V4.json"
+
+Archive de certification :
+
+"CERTIFICATION_LOI_GROUPE_V19_V1.zip"
+
+SHA256 :
+
+"3ee828fdcb62e0c4033bb0161d7d8099e3ae2d3c4299f62962c2f19d90830292"
+
+---
+
+10. Commutant de l'action S4 sur V19
+
+On étudie l'algèbre des endomorphismes qui commutent avec toutes les matrices de l'action :
+
+[
+\mathcal A=
+\operatorname{End}{S_4}(V{19}).
+]
+
+Autrement dit :
+
+[
+\mathcal A=
+\left{
+X\in M_{19}(K)
+\mid
+XT_{19}(g)=T_{19}(g)X
+\text{ pour tout }g\in S_4
+\right}.
+]
+
+Le calcul exact donne :
+
+[
+\boxed{\dim_K\mathcal A=20.}
+]
+
+Les contrôles comprennent :
+
+- système linéaire de rang 341 ;
+- 8664 équations ;
+- 361 inconnues ;
+- base indépendante du commutant ;
+- 480 commutateurs vérifiés nuls.
+
+Le calcul est effectué sur (K=\mathbb Q(\sqrt5)).
+
+---
+
+11. Centre du commutant et structure algébrique
+
+Le centre de l'algèbre du commutant est de dimension :
+
+[
+\boxed{\dim_K Z(\mathcal A)=4.}
+]
+
+Quatre idempotents centraux indépendants sont obtenus.
+
+Leurs rangs sont :
 
 [
 3,\quad6,\quad9,\quad1.
 ]
 
-La structure algébrique obtenue est :
+La décomposition algébrique certifiée est :
 
 [
 \boxed{
-\mathcal A\simeq
+\mathcal A
+\simeq
 K\oplus M_3(K)\oplus M_3(K)\oplus K.
 }
 ]
 
-Cette décomposition est établie par les calculs exacts du commutant et de son centre.
-
-Elle caractérise la structure de l'algèbre des opérateurs qui commutent avec l'action considérée sur le quotient (V_{19}).
-
-17. Archives des nouvelles certifications
-
-Les certifications et sauvegardes suivantes documentent les étapes de cette construction :
-
-Archive| Objet
-"SAUVEGARDE_CALCUL_W71_DANS_W90_6CPU_20261225.zip"| Coordonnées de (W_{71}) dans (W_{90}), identité (BC=W), noyau de (P)
-"SAUVEGARDE_ACTION_S4_W71_V1.zip"| Construction des 24 matrices induites sur (W_{71})
-"CERTIFICATION_LOI_GROUPE_W71_V1.zip"| Vérification des 576 compositions sur (W_{71})
-"CERTIFICATION_ENTRELACEMENT_W90_W71_V1.zip"| Vérification de (T_{90}(g)C=CT_{71}(g))
-"CERTIFICATION_LOI_GROUPE_V19_V1.zip"| Vérification de la loi de groupe sur (V_{19})
-"CERTIFICATION_FINALE_PROVENANCE.zip"| Certification historique du quotient distinct (W_{90}/W_{80}), de dimension 10
-
-Les empreintes SHA-256 sont conservées dans les manifestes ou rapports associés aux archives.
-
-Empreintes principales
-
-- Matrice (C), coordonnées de (W_{71}) dans (W_{90}) :
-  
-  "6979a291e9a9444b1e3cb9fcef8435b0264b543b43c43a77aa32e877a1c50ca1"
-
-- Matrice (P), projection sur (V_{19}) :
-  
-  "8fe18f676b8cd382eaab9179966a425542443569077bf4c3ae9cbf598fb25e4b"
-
-- Archive de la loi de groupe sur (W_{71}) :
-  
-  "785c325acd0e75dc4d3c0c6a342d3bc94eb1a07704c264b4dbb96e2ae61462b1"
-
-- Archive de l'entrelacement (W_{90}/W_{71}) :
-  
-  "75dd79cb68afefdf7bb37d78c2e3ba61f63165540fb34b7ca7a6806759eb5984"
-
-- Archive de la loi de groupe sur (V_{19}) :
-  
-  "3ee828fdcb62e0c4033bb0161d7d8099e3ae2d3c4299f62962c2f19d90830292"
-
-18. Synthèse générale des constructions
-
-Les résultats documentés dans ce dépôt comprennent désormais plusieurs niveaux de construction exacte :
+La dimension totale est cohérente :
 
 [
-\begin{aligned}
-&\text{39 tenseurs originaux}\
-&\qquad\downarrow\
-&W_{90}\subset K^{132}\
-&\qquad\downarrow\
-&W_{71}\subset W_{90}\
-&\qquad\downarrow\
-&V_{19}=W_{90}/W_{71}\
-&\qquad\downarrow\
-&\mathcal A=
-\operatorname{End}{S_4}(V{19}).
-\end{aligned}
+1+9+9+1=20.
 ]
 
-Avec :
+Cette structure est obtenue à partir du commutant de l'action de (S_4) sur le quotient V19.
 
-[
-\dim W_{90}=90,\qquad
-\dim W_{71}=71,\qquad
-\dim V_{19}=19,
-]
+Elle ne constitue donc pas une algèbre construite indépendamment des tenseurs : elle est située au terme de la chaîne de constructions et de raccordements décrite dans ce README.
 
-et :
+Fichiers de référence :
 
-[
-\boxed{
-\mathcal A\simeq
-K\oplus M_3(K)\oplus M_3(K)\oplus K.
-}
-]
+- "RAPPORT_COMMUTANT_S4_QUOTIENT_19_V1.json"
+- "RAPPORT_RACCORDEMENT_CENTRE_K4_V19_V1.json"
 
-En parallèle, la construction historique du quotient :
+Archive :
+
+"SAUVEGARDE_RACCORDEMENT_CENTRE_K4_V19_V1.zip"
+
+---
+
+12. Résultat historique distinct : quotient W90/W80
+
+Une autre construction du projet concerne le sous-espace W80 inclus dans W90.
+
+Elle conduit au quotient :
 
 [
 W_{90}/W_{80}
 ]
 
-de dimension 10 reste conservée et documentée séparément, notamment avec sa décomposition en deux représentations équivalentes de dimension 5.
+de dimension :
 
-Les deux quotients ne doivent pas être confondus.
+[
+90-80=10.
+]
 
-19. Portée et limites
+Sa caractérisation en représentations est :
 
-Ces résultats établissent une construction algébrique exacte issue des 39 tenseurs initiaux, avec des espaces invariants, des applications quotient, des entrelaceurs et des algèbres de commutants explicitement calculés.
+[
+2V_5.
+]
 
-Ils constituent une base pour poursuivre l'étude des relations entre les symétries icosaédriques, les rotations du cube, les représentations de (SO(3)) et les structures algébriques associées.
+Le caractère correspondant est :
 
-La nouveauté bibliographique des constructions particulières reste à établir par comparaison systématique avec la littérature.
+[
+(10,2,-2,0,0).
+]
 
-De même, les résultats algébriques ne constituent pas à eux seuls un modèle physique quantique. Une interprétation physique demanderait des hypothèses et des structures supplémentaires.
+La structure étudiée comporte deux composantes de dimension 5, avec échange galoisien des représentations concernées.
 
-Les 39 tenseurs canoniques n'ont pas été modifiés.
+Ce quotient possède ses propres matrices et certifications.
+
+Il faut le distinguer du quotient principal de dimension 19 :
+
+[
+V_{19}=W_{90}/W_{71}.
+]
+
+Les deux quotients correspondent à des constructions différentes et ne doivent pas être confondus.
+
+Archive historique :
+
+"CERTIFICATION_FINALE_PROVENANCE.zip"
 
 ---
 
-État scientifique au 25 décembre 2026 : les raccordements matriciels (W_{90}\to W_{71}\to V_{19}), les actions induites du groupe des rotations du cube et la structure exacte du commutant sur (V_{19}) ont fait l'objet de certifications séparées.
+13. Études spectrales et représentations de SO(3)
+
+Le projet comprend également une étude des opérateurs infinitésimaux de (SO(3)) et de leurs opérateurs de Casimir.
+
+Les opérateurs sont construits exactement sur le corps (K).
+
+Pour W90, les valeurs propres du Casimir sont :
+
+[
+0,\ 2,\ 6,\ 12,\ 20,\ 30,\ 42.
+]
+
+Les dimensions des sous-espaces correspondants sont :
+
+[
+5,\ 6,\ 40,\ 21,\ 36,\ 11,\ 13.
+]
+
+La somme vaut :
+
+[
+5+6+40+21+36+11+13=132.
+]
+
+Les composantes spectrales sont également raccordées à la décomposition :
+
+[
+132=90+42.
+]
+
+Les résultats comprennent notamment :
+
+- les opérateurs infinitésimaux exacts ;
+- les polynômes d'annihilation ;
+- les projecteurs spectraux ;
+- les rangs des projecteurs ;
+- les raccordements entre les espaces concernés.
+
+Archives principales :
+
+- "CERTIFICATION_PROJECTEURS_SPECTRAUX_SO3_A5.zip"
+- "CERTIFICATION_PROJECTEURS_QUOTIENT_42_V1.zip"
+- "RACCORDEMENT_SPECTRAL_132_V1"
+- "CERTIFICATION_COMMUTANT_SO3_A5_COMPLETE.zip"
+
+Ces résultats concernent la structure algébrique et représentationnelle des espaces étudiés.
+
+---
+
+14. Études B3 et invariants
+
+Une branche complémentaire du projet étudie l'action de B3 sur certaines familles de tenseurs.
+
+Les calculs portent notamment sur :
+
+- les orbites B3 ;
+- les intersections avec l'espace engendré par les 39 tenseurs ;
+- les fermetures sous les opérateurs infinitésimaux de SO(3) ;
+- les invariants de l'action ;
+- les décompositions spectrales associées.
+
+Les résultats incluent notamment :
+
+- une orbite de 240 images ;
+- un espace d'orbite de rang 15 ;
+- une fermeture SO(3) de dimension 71 ;
+- un espace d'invariants B3 de dimension 11.
+
+Ces résultats sont documentés dans les archives B3 et SO(3), notamment :
+
+"CERTIFICATION_RECONSTRUCTION_W71_B3_SO3"
+
+---
+
+15. Méthodes de calcul et exigences de vérification
+
+Le projet privilégie les calculs exacts.
+
+En particulier :
+
+- coefficients rationnels et éléments de (\mathbb Q(\sqrt5)) ;
+- calculs de rang exact ;
+- vérification des identités matricielles ;
+- construction de bases indépendantes ;
+- contrôle des noyaux et des images ;
+- vérification des lois de groupe ;
+- vérification des commutateurs ;
+- contrôle des empreintes SHA256 ;
+- archivage des rapports et des données intermédiaires.
+
+Les approximations flottantes ne sont pas utilisées comme preuve des identités algébriques.
+
+Les calculs longs sont accompagnés, lorsque nécessaire, de checkpoints et de rapports de progression.
+
+Les archives sont destinées à préserver la reproductibilité et la traçabilité des résultats.
+
+---
+
+16. Archives principales de la chaîne W90 → W71 → V19
+
+Archive| Contenu
+"CERTIFICATION_EQUATIONS_W90_20261218"| Contraintes exactes de W90
+"CERTIFICATION_RECONSTRUCTION_W71_B3_SO3.zip"| Reconstruction de W71
+"SAUVEGARDE_CALCUL_W71_DANS_W90_6CPU_20261225.zip"| Raccordement W71/W90
+"SAUVEGARDE_ACTION_S4_W71_V1.zip"| Action de S4 sur W71
+"CERTIFICATION_LOI_GROUPE_W71_V1.zip"| Loi de groupe sur W71
+"CERTIFICATION_ENTRELACEMENT_W90_W71_V1.zip"| Entrelacement W90/W71
+"CERTIFICATION_LOI_GROUPE_V19_V1.zip"| Loi de groupe sur V19
+"SAUVEGARDE_RACCORDEMENT_CENTRE_K4_V19_V1.zip"| Centre et structure du commutant
+"CERTIFICATION_FINALE_PROVENANCE.zip"| Quotient historique W90/W80
+
+Les empreintes SHA256 des archives sont conservées dans les rapports et fichiers de contrôle associés.
+
+---
+
+17. Synthèse mathématique
+
+La construction principale peut être résumée par :
+
+[
+(T_{01},\ldots,T_{39})
+\longrightarrow W_{90}
+\longrightarrow W_{71}
+\longrightarrow V_{19}.
+]
+
+Les dimensions sont :
+
+[
+\boxed{132=90+42}
+]
+
+et :
+
+[
+\boxed{90=71+19.}
+]
+
+Le raccordement exact est établi par :
+
+[
+BC=W,\qquad PC=0,
+]
+
+avec :
+
+[
+\operatorname{Im}(C)=\ker(P).
+]
+
+L'action de (S_4) est construite et vérifiée sur W90, W71 et V19.
+
+Enfin, le commutant de l'action sur V19 est certifié de dimension 20 et possède la structure :
+
+[
+\boxed{
+\operatorname{End}{S_4}(V{19})
+\simeq
+K\oplus M_3(K)\oplus M_3(K)\oplus K.
+}
+]
+
+Cette dernière identité constitue l'un des résultats algébriques centraux du projet.
+
+---
+
+18. Portée et limites des résultats
+
+Les résultats présentés établissent des propriétés algébriques exactes des tenseurs et des espaces construits à partir d'eux.
+
+Ils démontrent notamment :
+
+- l'existence du sous-espace W90 de dimension 90 ;
+- la reconstruction du sous-espace W71 ;
+- le raccordement exact de W71 à W90 ;
+- l'identification du quotient V19 ;
+- l'action exacte de S4 sur les espaces concernés ;
+- la structure du commutant et de son centre.
+
+En revanche, ces résultats ne suffisent pas, à eux seuls, à établir une nouvelle théorie physique ou une interprétation physique déterminée.
+
+Les éventuels liens avec la physique mathématique, la mécanique quantique, les opérateurs hermitiens ou les symétries restent des pistes d'exploration qui nécessitent des constructions et des vérifications supplémentaires.
+
+De même, la nouveauté par rapport à la littérature mathématique doit faire l'objet d'une comparaison bibliographique spécifique. Le projet ne revendique pas ici une priorité scientifique non vérifiée.
+
+---
+
+19. Orientation de recherche
+
+Le projet reste ouvert à l'étude de structures supplémentaires issues des 39 tenseurs originaux.
+
+Les directions possibles comprennent :
+
+- l'analyse plus approfondie des représentations de (A_5) et (S_4) ;
+- les liens entre les décompositions spectrales de (SO(3)) et les quotients construits ;
+- l'étude des opérateurs hermitiens compatibles avec les symétries ;
+- l'analyse des structures algébriques induites sur les espaces quotients ;
+- la recherche de correspondances éventuelles avec des modèles de physique mathématique.
+
+La priorité reste de construire des liens explicites et démontrables à partir des données originales, plutôt que de proposer une interprétation avant d'avoir établi les identités nécessaires.
+
+---
+
+Principe directeur du projet : partir des 39 tenseurs originaux, construire les espaces et les actions, puis certifier chaque raccordement par des calculs exacts.
