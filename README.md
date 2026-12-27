@@ -843,3 +843,372 @@ La priorité reste de construire des liens explicites et démontrables à partir
 ---
 
 Principe directeur du projet : partir des 39 tenseurs originaux, construire les espaces et les actions, puis certifier chaque raccordement par des calculs exacts.
+---
+
+20. Raccordement des 39 tenseurs au quotient (V_{19})
+
+Une nouvelle étape établit le raccordement exact de la famille complète des 39 tenseurs originaux au quotient (V_{19}).
+
+On note :
+
+[
+X\in M_{132,39}(\mathbb Q)
+]
+
+la matrice des 39 tenseurs dans les 132 coordonnées ambiantes, et :
+
+[
+B_{90}\in M_{132,90}(\mathbb Q(\sqrt5))
+]
+
+la base exacte de (W_{90}).
+
+La résolution exacte construit une matrice de coordonnées (N) telle que :
+
+[
+B_{90}N=dX,
+]
+
+où (d) est le dénominateur commun utilisé dans la représentation exacte.
+
+Les contrôles donnent :
+
+[
+\operatorname{rang}(X)=39,
+\qquad
+\operatorname{rang}(N)=39.
+]
+
+La projection vers le quotient est ensuite :
+
+[
+V=RN\in M_{19,39}(\mathbb Q(\sqrt5)).
+]
+
+Son rang exact est :
+
+[
+\boxed{\operatorname{rang}(V)=9.}
+]
+
+On définit ainsi :
+
+[
+U_9=\operatorname{Im}(V)\subset V_{19}.
+]
+
+La stabilité de (U_9) sous les 24 rotations de (S_4) a été vérifiée exactement :
+
+[
+\operatorname{rang}[V\mid T_{19}(g)V]=9
+]
+
+pour chacun des 24 éléments (g\in S_4).
+
+Le caractère de cette représentation, dans l'ordre des classes identité, transposition, double transposition, cycle d'ordre 3 et cycle d'ordre 4, est :
+
+[
+\chi_{U_9}=(9,3,-3,0,-3).
+]
+
+Il correspond à la décomposition :
+
+[
+\boxed{U_9\simeq 3,\mathbf 3_A.}
+]
+
+Cette construction relie donc directement les 39 tenseurs initiaux à une représentation de dimension 9 du groupe (S_4).
+
+Fichiers de référence :
+
+- "RACCORDEMENT_39_TENSEURS_V19_V2.pkl"
+- "RAPPORT_STABILITE_39_V19_S4.json"
+- "RAPPORT_CARACTERE_U9_S4.json"
+
+---
+
+21. Commutant et projecteurs spectraux sur (U_9)
+
+L'algèbre des endomorphismes qui commutent avec l'action de (S_4) sur (U_9) a été calculée exactement.
+
+Le système linéaire associé possède :
+
+[
+81\text{ inconnues},\qquad
+\operatorname{rang}=72,\qquad
+\dim\operatorname{End}_{S_4}(U_9)=9.
+]
+
+Cette dimension est cohérente avec :
+
+[
+U_9\simeq3,\mathbf3_A,
+]
+
+puisque le commutant est isomorphe à (M_3(K)), avec (K=\mathbb Q(\sqrt5)).
+
+Un élément séparateur du commutant permet de construire trois projecteurs spectraux :
+
+[
+P_4,\qquad P_3,\qquad P_{-1},
+]
+
+associés aux valeurs propres (4,3,-1).
+
+Leurs rangs sont :
+
+[
+\operatorname{rang}(P_4)
+
+\operatorname{rang}(P_3)
+
+\operatorname{rang}(P_{-1})
+=3.
+]
+
+Les projecteurs sont exacts et définissent trois sous-espaces de dimension 3.
+
+Fichiers de référence :
+
+- "COMMUTANT_U9_S4.pkl"
+- "PROJECTEURS_U9_S4.pkl"
+- "ACTION_S4_NOYAU_U9.pkl"
+
+---
+
+22. Entrelacement de (U_9) avec l'image de dimension 14
+
+Un entrelaceur exact a été construit entre (U_9) et l'image de dimension 14 de l'entrelaceur cube–(V_{19}).
+
+On dispose d'une application :
+
+[
+F:U_9\longrightarrow\operatorname{Im}\Phi_{14},
+]
+
+représentée par une matrice :
+
+[
+F\in M_{14,9}(K).
+]
+
+Les résultats certifiés sont :
+
+[
+\boxed{\operatorname{rang}(F)=6.}
+]
+
+L'entrelacement est vérifié exactement pour les 24 éléments de (S_4).
+
+Son noyau est de dimension 3 :
+
+[
+\dim\ker F=3,
+]
+
+et sa représentation est :
+
+[
+\ker F\simeq\mathbf3_A.
+]
+
+L'image de (F) est contenue dans la composante isotypique (\mathbf3_A) de l'image de dimension 14.
+
+Les trois composantes spectrales de (U_9) sont notées :
+
+[
+A=\operatorname{Im}(P_4),\qquad
+B=\operatorname{Im}(P_3),\qquad
+C=\operatorname{Im}(P_{-1}).
+]
+
+Leurs images par (F) satisfont :
+
+[
+\dim F(A)=\dim F(B)=\dim F(C)=3,
+]
+
+avec :
+
+[
+F(A)=F(C),
+]
+
+et :
+
+[
+F(A)\cap F(B)={0}.
+]
+
+Ainsi, les trois composantes de dimension 3 de la source donnent deux composantes indépendantes de dimension 3 dans l'image.
+
+Archive de certification :
+
+"CERTIFICATION_U9_VERS_IMAGE14_RANG6_20261227.zip"
+
+Empreinte SHA256 :
+
+"f3fb8db0c92fd19584a2c55a46d9d4a2db387c452653e726884a236f16b10fa4"
+
+---
+
+23. Matrice de multiplicité exacte (2\times3)
+
+Le raccordement précédent a été exprimé sous la forme d'une matrice de multiplicité.
+
+On choisit une base source adaptée :
+
+[
+S=[A\mid B\mid C],
+]
+
+et une base cible :
+
+[
+T=[FB\mid FA].
+]
+
+Dans ces bases, l'application (F) est représentée par :
+
+[
+\boxed{
+M=
+\begin{pmatrix}
+0&1&0\
+1&0&1
+\end{pmatrix}.
+}
+]
+
+Chaque entrée représente une application scalaire entre deux copies de la représentation irréductible de dimension 3.
+
+La factorisation exacte vérifiée est :
+
+[
+\boxed{
+FS=T(M\otimes I_3).
+}
+]
+
+La matrice de multiplicité possède :
+
+[
+\operatorname{rang}(M)=2,
+]
+
+et :
+
+[
+\ker M=\operatorname{Vect}{(1,0,-1)}.
+]
+
+Cette relation exprime précisément la réduction de trois copies de (\mathbf3_A) en deux copies indépendantes.
+
+La certification vérifie notamment :
+
+- le rang 9 de la source ;
+- le rang 6 de la cible ;
+- le rang 3 de chacun des trois blocs sources ;
+- le rang 2 de la matrice de multiplicité ;
+- la dimension 1 de son noyau ;
+- l'égalité des images des première et troisième composantes ;
+- la factorisation matricielle exacte.
+
+Archive :
+
+"CERTIFICATION_MULTIPLICITE_S4_2x3_20261227.zip"
+
+SHA256 :
+
+"35e05f6c2c50d51bdb2f412296b5618bdba643b8f427fbe987b12b179fc4c99f"
+
+---
+
+24. Raccordement au cube magique normal (3\times3\times3)
+
+Une branche de recherche étudie le cube magique normal constitué des entiers de 1 à 27.
+
+Le cube considéré possède 27 lignes axiales, chacune de somme :
+
+[
+42.
+]
+
+Sa matrice d'incidence est de taille :
+
+[
+A\in M_{27,27}(\mathbb Q).
+]
+
+Son rang exact est :
+
+[
+\boxed{\operatorname{rang}(A)=19.}
+]
+
+Le noyau est donc de dimension 8.
+
+Le quotient associé possède la même dimension que (V_{19}), ce qui a motivé la construction d'un entrelaceur entre le quotient du cube et (V_{19}).
+
+L'entrelaceur exact de rang 14 a été certifié pour les 24 rotations propres du cube.
+
+La décomposition de son image est :
+
+[
+\mathbf1\oplus2,\mathbf2
+\oplus2,\mathbf3_A\oplus\mathbf3_B.
+]
+
+La présente étude établit un raccordement représentationnel exact entre le modèle du cube et (V_{19}). Elle ne démontre pas encore une identification canonique entre les 27 cases du cube et les 39 tenseurs originaux.
+
+Archive de référence :
+
+"CERTIFICATION_ENTRELACEUR_CUBE_V19_RANG14_20261226.zip"
+
+---
+
+25. Orientation actuelle des recherches
+
+Les résultats récents conduisent à une nouvelle chaîne d'étude :
+
+[
+K^{39}
+\overset{V}{\longrightarrow}
+U_9
+\overset{F}{\longrightarrow}
+\operatorname{Im}\Phi_{14}
+\subset V_{19}.
+]
+
+Les dimensions certifiées sont :
+
+[
+39\longrightarrow9\longrightarrow6.
+]
+
+Les représentations impliquées sont :
+
+[
+U_9\simeq3,\mathbf3_A,
+]
+
+puis :
+
+[
+\operatorname{Im}(F)\simeq2,\mathbf3_A.
+]
+
+La matrice de multiplicité identifie exactement la relation entre ces trois copies et les deux copies conservées.
+
+Les prochaines questions portent notamment sur :
+
+1. La construction explicite de l'action de (S_4) dans les coordonnées des 39 tenseurs.
+2. La description du noyau de dimension 30 de l'application (V:K^{39}\to U_9).
+3. La signification géométrique de la relation entre les composantes (P_4) et (P_{-1}).
+4. Le raccordement de cette structure au quotient du cube magique normal.
+5. La recherche d'une construction intrinsèque reliant les coefficients des 39 tenseurs aux 27 cases du cube.
+
+Ces questions constituent des objectifs de recherche et non des résultats déjà démontrés.
+
+Principe directeur : conserver les 39 tenseurs originaux, travailler sur le corps exact (\mathbb Q(\sqrt5)), et ne retenir comme résultat que les identités et propriétés vérifiées exactement.
+
